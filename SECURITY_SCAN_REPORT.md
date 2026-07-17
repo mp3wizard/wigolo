@@ -1,10 +1,10 @@
 # Automated Security Scan Report
-**Target:** `/Users/mp3wizard/Public/wigolo`  **Scanned at:** 2026-07-17T13:59:18Z  **Git HEAD:** `c0afc835`
+**Target:** `/Users/mp3wizard/Public/Agent Search/wigolo`  **Scanned at:** 2026-07-17T13:59:18Z  **Git HEAD:** `c0afc835`
 **Standard:** OWASP APTS-aligned (Scope Enforcement · Auditability · Manipulation Resistance · Reporting)
 
 ## Scope Record
 ```
-Scan target: /Users/mp3wizard/Public/wigolo
+Scan target: /Users/mp3wizard/Public/Agent Search/wigolo
 Git HEAD:    c0afc835
 Include:     all supported
 Exclude:     .git/, node_modules/ (tool-native excludes + .gitignore honored)
