@@ -1,5 +1,0 @@
-Starting filesystem walk for root: /
-Scanned /Users/mp3wizard/Public/Agent Search/wigolo/package-lock.json file and found 703 packages
-End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 34.703958ms elapsed, 34.704ms wall time
-error when retrieving vulns: max retries exceeded: attempt 4: request failed: Post "https://api.osv.dev/v1/querybatch": dial tcp: lookup api.osv.dev: no such host
-max retries exceeded: attempt 4: request failed: Post "https://api.osv.dev/v1/querybatch": dial tcp: lookup api.osv.dev: no such host

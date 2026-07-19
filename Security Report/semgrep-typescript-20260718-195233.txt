@@ -1,3 +1,0 @@
-Fatal error: exception Failure("Failed to create system store X509 authenticator: ca-certs: empty trust anchors.\nPlease report an issue at https://github.com/mirage/ca-certs, including:\n- the output of uname -s\n- the distribution you use\n- the location of default trust anchors (if known)\n")
-Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
-Called from Opentelemetry_client_cohttp_eio.Httpc.authenticator in file "src/client-cohttp-eio/opentelemetry_client_cohttp_eio.ml", line 119, characters 6-75
