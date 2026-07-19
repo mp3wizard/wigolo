@@ -1,0 +1,12 @@
+WARNING [skillspector.nodes.analyzers.osv_client] OSV.dev API request failed, falling back to static data: [Errno 8] nodename nor servname provided, or not known
+WARNING [skillspector.nodes.analyzers.osv_client] OSV.dev API request failed, falling back to static data: [Errno 8] nodename nor servname provided, or not known
+WARNING [skillspector.nodes.analyzers.osv_client] OSV.dev API request failed, falling back to static data: [Errno 8] nodename nor servname provided, or not known
+WARNING [skillspector.nodes.analyzers.osv_client] OSV.dev API request failed, falling back to static data: [Errno 8] nodename nor servname provided, or not known
+WARNING [skillspector.nodes.analyzers.osv_client] OSV.dev API request failed, falling back to static data: [Errno 8] nodename nor servname provided, or not known
+WARNING [skillspector.nodes.analyzers.osv_client] OSV.dev API request failed, falling back to static data: [Errno 8] nodename nor servname provided, or not known
+WARNING [skillspector.nodes.analyzers.osv_client] OSV.dev API request failed, falling back to static data: [Errno 8] nodename nor servname provided, or not known
+WARNING [skillspector.nodes.analyzers.osv_client] OSV.dev API request failed, falling back to static data: [Errno 8] nodename nor servname provided, or not known
+WARNING [skillspector.nodes.analyzers.osv_client] OSV.dev API request failed, falling back to static data: [Errno 8] nodename nor servname provided, or not known
+WARNING [skillspector.nodes.analyzers.osv_client] OSV.dev API request failed, falling back to static data: [Errno 8] nodename nor servname provided, or not known
+Report saved to: /Users/mp3wizard/Public/Agent Search/wigolo/Security 
+Report/skillspector-20260718-195233.sarif

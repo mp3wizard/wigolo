@@ -1,0 +1,3236 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.14.6
+Run started:2026-07-18 12:53:26.999507+00:00
+
+Test results:
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:27:4
+26	    _, kwargs = mock_client.search.call_args
+27	    assert kwargs["query"] == "python asyncio"
+28	    assert kwargs["max_results"] == 3
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:28:4
+27	    assert kwargs["query"] == "python asyncio"
+28	    assert kwargs["max_results"] == 3
+29	    assert kwargs["include_domains"] == ["docs.python.org"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:29:4
+28	    assert kwargs["max_results"] == 3
+29	    assert kwargs["include_domains"] == ["docs.python.org"]
+30	    assert kwargs["category"] == "docs"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:30:4
+29	    assert kwargs["include_domains"] == ["docs.python.org"]
+30	    assert kwargs["category"] == "docs"
+31	    # WHY: the tool contract is a JSON *string* so CrewAI can hand it to the LLM.
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:33:4
+32	    parsed = json.loads(out)
+33	    assert parsed["query"] == "test"
+34	    assert parsed["results"][0]["url"] == "https://example.com"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:34:4
+33	    assert parsed["query"] == "test"
+34	    assert parsed["results"][0]["url"] == "https://example.com"
+35	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:41:4
+40	    # WHY: passing time_range=None would override the server default; it must be dropped.
+41	    assert "time_range" not in kwargs
+42	    assert "include_domains" not in kwargs
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:42:4
+41	    assert "time_range" not in kwargs
+42	    assert "include_domains" not in kwargs
+43	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:50:4
+49	    _, kwargs = mock_client.fetch.call_args
+50	    assert kwargs["url"] == "https://example.com"
+51	    assert kwargs["render_js"] is True
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:51:4
+50	    assert kwargs["url"] == "https://example.com"
+51	    assert kwargs["render_js"] is True
+52	    assert kwargs["section"] == "Install"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:52:4
+51	    assert kwargs["render_js"] is True
+52	    assert kwargs["section"] == "Install"
+53	    assert json.loads(out)["title"] == "Example"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:53:4
+52	    assert kwargs["section"] == "Install"
+53	    assert json.loads(out)["title"] == "Example"
+54	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:61:4
+60	    _, kwargs = mock_client.research.call_args
+61	    assert kwargs["question"] == "compare X vs Y"
+62	    assert kwargs["depth"] == "comprehensive"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:62:4
+61	    assert kwargs["question"] == "compare X vs Y"
+62	    assert kwargs["depth"] == "comprehensive"
+63	    assert kwargs["max_sources"] == 8
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:63:4
+62	    assert kwargs["depth"] == "comprehensive"
+63	    assert kwargs["max_sources"] == 8
+64	    assert "brief" in json.loads(out)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:64:4
+63	    assert kwargs["max_sources"] == 8
+64	    assert "brief" in json.loads(out)
+65	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:72:4
+71	    _, kwargs = mock_client.crawl.call_args
+72	    assert kwargs["url"] == "https://docs.site"
+73	    assert kwargs["strategy"] == "sitemap"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:73:4
+72	    assert kwargs["url"] == "https://docs.site"
+73	    assert kwargs["strategy"] == "sitemap"
+74	    assert kwargs["max_pages"] == 50
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:74:4
+73	    assert kwargs["strategy"] == "sitemap"
+74	    assert kwargs["max_pages"] == 50
+75	    assert json.loads(out)["count"] == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:75:4
+74	    assert kwargs["max_pages"] == 50
+75	    assert json.loads(out)["count"] == 1
+76	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:83:4
+82	    _, kwargs = mock_client.extract.call_args
+83	    assert kwargs["url"] == "https://example.com"
+84	    assert kwargs["mode"] == "tables"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:84:4
+83	    assert kwargs["url"] == "https://example.com"
+84	    assert kwargs["mode"] == "tables"
+85	    assert "tables" in json.loads(out)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:85:4
+84	    assert kwargs["mode"] == "tables"
+85	    assert "tables" in json.loads(out)
+86	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:108:4
+107	    parsed = json.loads(out)
+108	    assert "error" in parsed
+109	    assert method in parsed["error"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:109:4
+108	    assert "error" in parsed
+109	    assert method in parsed["error"]
+110	    # WHY: don't leak internals/stack traces to the model.
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:111:4
+110	    # WHY: don't leak internals/stack traces to the model.
+111	    assert "Traceback" not in out
+112	
+
+--------------------------------------------------
+>> Issue: [B106:hardcoded_password_funcarg] Possible hardcoded password: 't'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b106_hardcoded_password_funcarg.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:122:4
+121	    monkeypatch.setattr(_core, "Client", FakeClient)
+122	    _core.build_client(base_url="http://127.0.0.1:9999", token="t", local=False)
+123	    assert captured == {
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:123:4
+122	    _core.build_client(base_url="http://127.0.0.1:9999", token="t", local=False)
+123	    assert captured == {
+124	        "base_url": "http://127.0.0.1:9999",
+125	        "token": "t",
+126	        "local": False,
+127	    }
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 't'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_core.py:125:8
+124	        "base_url": "http://127.0.0.1:9999",
+125	        "token": "t",
+126	        "local": False,
+127	    }
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_tools.py:38:4
+37	    tool = cls(client=mock_client)
+38	    assert tool.name == name
+39	    assert tool.description
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_tools.py:39:4
+38	    assert tool.name == name
+39	    assert tool.description
+40	    assert tool.args_schema is schema
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_tools.py:40:4
+39	    assert tool.description
+40	    assert tool.args_schema is schema
+41	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_tools.py:48:4
+47	    _, kwargs = mock_client.search.call_args
+48	    assert kwargs["query"] == "python"
+49	    assert kwargs["max_results"] == 3
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_tools.py:49:4
+48	    assert kwargs["query"] == "python"
+49	    assert kwargs["max_results"] == 3
+50	    assert json.loads(out)["query"] == "test"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_tools.py:50:4
+49	    assert kwargs["max_results"] == 3
+50	    assert json.loads(out)["query"] == "test"
+51	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_tools.py:57:4
+56	    _, kwargs = mock_client.fetch.call_args
+57	    assert kwargs["url"] == "https://example.com"
+58	    assert kwargs["render_js"] is True
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_tools.py:58:4
+57	    assert kwargs["url"] == "https://example.com"
+58	    assert kwargs["render_js"] is True
+59	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_tools.py:65:4
+64	    built = tools.wigolo_tools(local=True)
+65	    assert len(built) == 5
+66	    assert {t.name for t in built} == {
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_tools.py:66:4
+65	    assert len(built) == 5
+66	    assert {t.name for t in built} == {
+67	        "wigolo_search",
+68	        "wigolo_fetch",
+69	        "wigolo_research",
+70	        "wigolo_crawl",
+71	        "wigolo_extract",
+72	    }
+73	    # WHY: all five must share the single constructed client (one daemon).
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-crewai/tests/test_tools.py:74:4
+73	    # WHY: all five must share the single constructed client (one daemon).
+74	    assert all(t.client is sentinel for t in built)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:26:8
+25	        client = WigoloMcpClient()
+26	        assert client.command == "npx"
+27	        assert client.args == ["wigolo"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:27:8
+26	        assert client.command == "npx"
+27	        assert client.args == ["wigolo"]
+28	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:31:8
+30	        client = WigoloMcpClient(command="node", args=["./dist/index.js"])
+31	        assert client.command == "node"
+32	        assert client.args == ["./dist/index.js"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:32:8
+31	        assert client.command == "node"
+32	        assert client.args == ["./dist/index.js"]
+33	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:36:8
+35	        client = WigoloMcpClient(timeout=60.0)
+36	        assert client.timeout == 60.0
+37	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:40:8
+39	        client = WigoloMcpClient()
+40	        assert client.timeout == 30.0
+41	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:44:8
+43	        client = WigoloMcpClient()
+44	        assert client.is_connected is False
+45	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:56:12
+55	            await client.connect()
+56	            assert client.is_connected is True
+57	            await client.disconnect()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:66:12
+65	            write_calls = mock_proc.stdin.write.call_args_list
+66	            assert len(write_calls) >= 1
+67	            first_msg = json.loads(write_calls[0][0][0])
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:68:12
+67	            first_msg = json.loads(write_calls[0][0][0])
+68	            assert first_msg["method"] == "initialize"
+69	            await client.disconnect()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:105:12
+104	            result = await client.call_tool("search", {"query": "test"})
+105	            assert "results" in result
+106	            assert len(result["results"]) == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:106:12
+105	            assert "results" in result
+106	            assert len(result["results"]) == 1
+107	            assert result["results"][0]["title"] == "Test Result"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:107:12
+106	            assert len(result["results"]) == 1
+107	            assert result["results"][0]["title"] == "Test Result"
+108	            await client.disconnect()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:117:12
+116	            result = await client.call_tool("fetch", {"url": "https://example.com"})
+117	            assert result["title"] == "Example Page"
+118	            assert result["markdown"].startswith("# Example")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:118:12
+117	            assert result["title"] == "Example Page"
+118	            assert result["markdown"].startswith("# Example")
+119	            await client.disconnect()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:134:12
+133	            result = await client.call_tool("search", {"query": "empty"})
+134	            assert result.get("error") is not None
+135	            await client.disconnect()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:150:12
+149	                    tool_calls.append(json.loads(raw))
+150	            assert len(tool_calls) >= 1
+151	            call_msg = tool_calls[0]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:152:12
+151	            call_msg = tool_calls[0]
+152	            assert call_msg["method"] == "tools/call"
+153	            assert call_msg["params"]["name"] == "search"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:153:12
+152	            assert call_msg["method"] == "tools/call"
+153	            assert call_msg["params"]["name"] == "search"
+154	            assert call_msg["params"]["arguments"]["query"] == "test"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:154:12
+153	            assert call_msg["params"]["name"] == "search"
+154	            assert call_msg["params"]["arguments"]["query"] == "test"
+155	            await client.disconnect()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:176:12
+175	                    ids.add(msg["id"])
+176	            assert len(ids) >= 3
+177	            await client.disconnect()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_client.py:189:16
+188	            async with client:
+189	                assert client.is_connected is True
+190	            mock_proc.terminate.assert_called_once()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:45:8
+44	        retriever = WigoloSearchRetriever(client=MagicMock())
+45	        assert retriever.max_results == 5
+46	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:49:8
+48	        retriever = WigoloSearchRetriever(client=MagicMock(), max_results=10)
+49	        assert retriever.max_results == 10
+50	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:56:8
+55	        )
+56	        assert retriever.include_domains == ["docs.python.org"]
+57	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:60:8
+59	        retriever = WigoloSearchRetriever(client=MagicMock(), category="code")
+60	        assert retriever.category == "code"
+61	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:74:8
+73	
+74	        assert len(docs) == 1
+75	        assert isinstance(docs[0], Document)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:75:8
+74	        assert len(docs) == 1
+75	        assert isinstance(docs[0], Document)
+76	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:86:8
+85	
+86	        assert docs[0].page_content == "# Hello World\nContent here."
+87	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:98:8
+97	
+98	        assert docs[0].page_content == "Just a snippet"
+99	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:111:8
+110	
+111	        assert docs[0].metadata["title"] == "My Title"
+112	        assert docs[0].metadata["url"] == "https://example.com/page"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:112:8
+111	        assert docs[0].metadata["title"] == "My Title"
+112	        assert docs[0].metadata["url"] == "https://example.com/page"
+113	        assert docs[0].metadata["relevance_score"] == 0.85
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:113:8
+112	        assert docs[0].metadata["url"] == "https://example.com/page"
+113	        assert docs[0].metadata["relevance_score"] == 0.85
+114	        assert docs[0].metadata["source"] == "wigolo"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:114:8
+113	        assert docs[0].metadata["relevance_score"] == 0.85
+114	        assert docs[0].metadata["source"] == "wigolo"
+115	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:130:8
+129	        call_args = mock_client.call_tool.call_args
+130	        assert call_args[0][0] == "search"
+131	        params = call_args[0][1]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:132:8
+131	        params = call_args[0][1]
+132	        assert params["query"] == "react hooks"
+133	        assert params["max_results"] == 3
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:133:8
+132	        assert params["query"] == "react hooks"
+133	        assert params["max_results"] == 3
+134	        assert params["include_domains"] == ["react.dev"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:134:8
+133	        assert params["max_results"] == 3
+134	        assert params["include_domains"] == ["react.dev"]
+135	        assert params["category"] == "docs"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:135:8
+134	        assert params["include_domains"] == ["react.dev"]
+135	        assert params["category"] == "docs"
+136	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:145:8
+144	
+145	        assert docs == []
+146	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:157:8
+156	
+157	        assert docs == []
+158	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:171:8
+170	
+171	        assert len(docs) == 5
+172	        for i, doc in enumerate(docs):
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_retrievers.py:173:12
+172	        for i, doc in enumerate(docs):
+173	            assert doc.metadata["title"] == f"Result {i}"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:50:8
+49	        tool = WigoloSearchTool(client=MagicMock())
+50	        assert tool.name == "wigolo_search"
+51	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:54:8
+53	        tool = WigoloSearchTool(client=MagicMock())
+54	        assert len(tool.description) > 20
+55	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:58:8
+57	        tool = WigoloSearchTool(client=MagicMock())
+58	        assert tool.args_schema == SearchInput
+59	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:73:8
+72	        parsed = json.loads(result)
+73	        assert "results" in parsed
+74	        assert len(parsed["results"]) == 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:74:8
+73	        assert "results" in parsed
+74	        assert len(parsed["results"]) == 1
+75	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:90:8
+89	        call_args = mock_client.call_tool.call_args[0]
+90	        assert call_args[0] == "search"
+91	        params = call_args[1]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:92:8
+91	        params = call_args[1]
+92	        assert params["query"] == "react hooks"
+93	        assert params["max_results"] == 3
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:93:8
+92	        assert params["query"] == "react hooks"
+93	        assert params["max_results"] == 3
+94	        assert params["include_domains"] == ["react.dev"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:94:8
+93	        assert params["max_results"] == 3
+94	        assert params["include_domains"] == ["react.dev"]
+95	        assert params["category"] == "docs"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:95:8
+94	        assert params["include_domains"] == ["react.dev"]
+95	        assert params["category"] == "docs"
+96	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:108:8
+107	        parsed = json.loads(result)
+108	        assert "error" in parsed
+109	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:119:8
+118	        parsed = json.loads(result)
+119	        assert "error" in parsed
+120	        assert "Connection lost" in parsed["error"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:120:8
+119	        assert "error" in parsed
+120	        assert "Connection lost" in parsed["error"]
+121	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:131:8
+130	        parsed = json.loads(result)
+131	        assert parsed["results"] == []
+132	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:139:8
+138	        tool = WigoloFetchTool(client=MagicMock())
+139	        assert tool.name == "wigolo_fetch"
+140	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:143:8
+142	        tool = WigoloFetchTool(client=MagicMock())
+143	        assert len(tool.description) > 20
+144	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:147:8
+146	        tool = WigoloFetchTool(client=MagicMock())
+147	        assert tool.args_schema == FetchInput
+148	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:162:8
+161	        parsed = json.loads(result)
+162	        assert parsed["title"] == "Example Page"
+163	        assert "# Example" in parsed["markdown"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:163:8
+162	        assert parsed["title"] == "Example Page"
+163	        assert "# Example" in parsed["markdown"]
+164	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:174:8
+173	        call_args = mock_client.call_tool.call_args[0]
+174	        assert call_args[0] == "fetch"
+175	        assert call_args[1]["section"] == "API"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:175:8
+174	        assert call_args[0] == "fetch"
+175	        assert call_args[1]["section"] == "API"
+176	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:186:8
+185	        call_args = mock_client.call_tool.call_args[0]
+186	        assert call_args[1]["render_js"] == "always"
+187	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:197:8
+196	        parsed = json.loads(result)
+197	        assert "error" in parsed
+198	        assert "Timeout" in parsed["error"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:198:8
+197	        assert "error" in parsed
+198	        assert "Timeout" in parsed["error"]
+199	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:211:8
+210	        parsed = json.loads(result)
+211	        assert "error" in parsed
+212	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/tests/test_tools.py:222:8
+221	        call_args = mock_client.call_tool.call_args[0]
+222	        assert call_args[1]["use_auth"] is True
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/wigolo_langchain/client.py:132:8
+131	        """Send a JSON-RPC request and wait for the response."""
+132	        assert self._process is not None
+133	        assert self._process.stdin is not None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/wigolo_langchain/client.py:133:8
+132	        assert self._process is not None
+133	        assert self._process.stdin is not None
+134	        assert self._process.stdout is not None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/wigolo_langchain/client.py:134:8
+133	        assert self._process.stdin is not None
+134	        assert self._process.stdout is not None
+135	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/wigolo_langchain/client.py:164:8
+163	        """Send a JSON-RPC notification (no id, no response expected)."""
+164	        assert self._process is not None
+165	        assert self._process.stdin is not None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/wigolo_langchain/client.py:165:8
+164	        assert self._process is not None
+165	        assert self._process.stdin is not None
+166	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/wigolo_langchain/client.py:174:8
+173	        """Read a single JSON-RPC response from stdout."""
+174	        assert self._process is not None
+175	        assert self._process.stdout is not None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/wigolo_langchain/client.py:175:8
+174	        assert self._process is not None
+175	        assert self._process.stdout is not None
+176	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/wigolo_langchain/client.py:199:8
+198	        """Continuously read stderr and log it."""
+199	        assert self._process is not None
+200	        assert self._process.stderr is not None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-langchain/wigolo_langchain/client.py:200:8
+199	        assert self._process is not None
+200	        assert self._process.stderr is not None
+201	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:25:8
+24	        client = WigoloMcpClient()
+25	        assert client.command == "npx"
+26	        assert client.args == ["wigolo"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:26:8
+25	        assert client.command == "npx"
+26	        assert client.args == ["wigolo"]
+27	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:30:8
+29	        client = WigoloMcpClient(command="node", args=["./dist/index.js"])
+30	        assert client.command == "node"
+31	        assert client.args == ["./dist/index.js"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:31:8
+30	        assert client.command == "node"
+31	        assert client.args == ["./dist/index.js"]
+32	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:35:8
+34	        client = WigoloMcpClient()
+35	        assert client.timeout == 30.0
+36	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:39:8
+38	        client = WigoloMcpClient(timeout=120.0)
+39	        assert client.timeout == 120.0
+40	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:43:8
+42	        client = WigoloMcpClient()
+43	        assert client.is_connected is False
+44	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:55:12
+54	            await client.connect()
+55	            assert client.is_connected is True
+56	            await client.disconnect()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:65:12
+64	            write_calls = mock_proc.stdin.write.call_args_list
+65	            assert len(write_calls) >= 1
+66	            first_msg = json.loads(write_calls[0][0][0])
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:67:12
+66	            first_msg = json.loads(write_calls[0][0][0])
+67	            assert first_msg["method"] == "initialize"
+68	            await client.disconnect()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:104:12
+103	            result = await client.call_tool("fetch", {"url": "https://example.com"})
+104	            assert result["title"] == "Example Page"
+105	            assert "# Example" in result["markdown"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:105:12
+104	            assert result["title"] == "Example Page"
+105	            assert "# Example" in result["markdown"]
+106	            await client.disconnect()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:115:12
+114	            result = await client.call_tool("search", {"query": "test"})
+115	            assert len(result["results"]) == 2
+116	            await client.disconnect()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:143:12
+142	                    ids.add(msg["id"])
+143	            assert len(ids) >= 3
+144	            await client.disconnect()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_client.py:156:16
+155	            async with client:
+156	                assert client.is_connected is True
+157	            mock_proc.terminate.assert_called_once()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:57:8
+56	        reader = WigoloWebReader(client=MagicMock())
+57	        assert reader is not None
+58	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:61:8
+60	        reader = WigoloWebReader(client=MagicMock())
+61	        assert reader.render_js == "auto"
+62	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:65:8
+64	        reader = WigoloWebReader(client=MagicMock(), render_js="always")
+65	        assert reader.render_js == "always"
+66	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:79:8
+78	
+79	        assert len(docs) == 1
+80	        assert isinstance(docs[0], Document)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:80:8
+79	        assert len(docs) == 1
+80	        assert isinstance(docs[0], Document)
+81	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:92:8
+91	
+92	        assert docs[0].text == "# Hello\nWorld"
+93	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:104:8
+103	
+104	        assert docs[0].metadata["url"] == "https://test.com"
+105	        assert docs[0].metadata["title"] == "Test Page"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:105:8
+104	        assert docs[0].metadata["url"] == "https://test.com"
+105	        assert docs[0].metadata["title"] == "Test Page"
+106	        assert docs[0].metadata["source"] == "wigolo"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:106:8
+105	        assert docs[0].metadata["title"] == "Test Page"
+106	        assert docs[0].metadata["source"] == "wigolo"
+107	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:120:8
+119	
+120	        assert len(docs) == 3
+121	        for i, doc in enumerate(docs):
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:122:12
+121	        for i, doc in enumerate(docs):
+122	            assert doc.metadata["title"] == f"Page {i}"
+123	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:138:8
+137	
+138	        assert len(docs) == 2
+139	        assert docs[0].metadata["url"] == "https://good.com"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:139:8
+138	        assert len(docs) == 2
+139	        assert docs[0].metadata["url"] == "https://good.com"
+140	        assert docs[1].metadata["url"] == "https://also-good.com"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:140:8
+139	        assert docs[0].metadata["url"] == "https://good.com"
+140	        assert docs[1].metadata["url"] == "https://also-good.com"
+141	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:152:8
+151	
+152	        assert len(docs) == 0
+153	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:162:8
+161	
+162	        assert len(docs) == 0
+163	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:170:8
+169	
+170	        assert docs == []
+171	        mock_client.call_tool.assert_not_called()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:182:8
+181	        call_args = mock_client.call_tool.call_args[0]
+182	        assert call_args[1]["section"] == "API Reference"
+183	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:193:8
+192	        call_args = mock_client.call_tool.call_args[0]
+193	        assert call_args[1]["render_js"] == "always"
+194	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:205:8
+204	
+205	        assert docs[0].metadata["description"] == "Test desc"
+206	        assert docs[0].metadata["author"] == "Jane"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:206:8
+205	        assert docs[0].metadata["description"] == "Test desc"
+206	        assert docs[0].metadata["author"] == "Jane"
+207	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:214:8
+213	        reader = WigoloSearchReader(client=MagicMock())
+214	        assert reader is not None
+215	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:218:8
+217	        reader = WigoloSearchReader(client=MagicMock())
+218	        assert reader.max_results == 5
+219	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:232:8
+231	
+232	        assert len(docs) == 2
+233	        for doc in docs:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:234:12
+233	        for doc in docs:
+234	            assert isinstance(doc, Document)
+235	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:244:8
+243	
+244	        assert "# Result 0" in docs[0].text
+245	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:256:8
+255	
+256	        assert docs[0].text == "Snippet for result 0"
+257	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:266:8
+265	
+266	        assert "url" in docs[0].metadata
+267	        assert "title" in docs[0].metadata
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:267:8
+266	        assert "url" in docs[0].metadata
+267	        assert "title" in docs[0].metadata
+268	        assert "relevance_score" in docs[0].metadata
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:268:8
+267	        assert "title" in docs[0].metadata
+268	        assert "relevance_score" in docs[0].metadata
+269	        assert docs[0].metadata["source"] == "wigolo"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:269:8
+268	        assert "relevance_score" in docs[0].metadata
+269	        assert docs[0].metadata["source"] == "wigolo"
+270	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:285:8
+284	        call_args = mock_client.call_tool.call_args[0]
+285	        assert call_args[0] == "search"
+286	        params = call_args[1]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:287:8
+286	        params = call_args[1]
+287	        assert params["query"] == "react hooks"
+288	        assert params["max_results"] == 3
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:288:8
+287	        assert params["query"] == "react hooks"
+288	        assert params["max_results"] == 3
+289	        assert params["include_domains"] == ["react.dev"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:289:8
+288	        assert params["max_results"] == 3
+289	        assert params["include_domains"] == ["react.dev"]
+290	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:299:8
+298	
+299	        assert docs == []
+300	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/tests/test_reader.py:309:8
+308	
+309	        assert docs == []
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/wigolo_llamaindex/client.py:129:8
+128	        """Send JSON-RPC request and wait for response."""
+129	        assert self._process is not None
+130	        assert self._process.stdin is not None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/wigolo_llamaindex/client.py:130:8
+129	        assert self._process is not None
+130	        assert self._process.stdin is not None
+131	        assert self._process.stdout is not None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/wigolo_llamaindex/client.py:131:8
+130	        assert self._process.stdin is not None
+131	        assert self._process.stdout is not None
+132	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/wigolo_llamaindex/client.py:152:8
+151	        """Send JSON-RPC notification (no response expected)."""
+152	        assert self._process is not None
+153	        assert self._process.stdin is not None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/wigolo_llamaindex/client.py:153:8
+152	        assert self._process is not None
+153	        assert self._process.stdin is not None
+154	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/wigolo_llamaindex/client.py:162:8
+161	        """Read a single JSON-RPC response from stdout."""
+162	        assert self._process is not None
+163	        assert self._process.stdout is not None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/wigolo_llamaindex/client.py:163:8
+162	        assert self._process is not None
+163	        assert self._process.stdout is not None
+164	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/wigolo_llamaindex/client.py:186:8
+185	        """Consume stderr and log."""
+186	        assert self._process is not None
+187	        assert self._process.stderr is not None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-llamaindex/wigolo_llamaindex/client.py:187:8
+186	        assert self._process is not None
+187	        assert self._process.stderr is not None
+188	        try:
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/src/wigolo/_local.py:18:0
+17	import shutil
+18	import subprocess
+19	import sys
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/src/wigolo/_local.py:186:8
+185	            self.close()
+186	        except Exception:
+187	            pass
+188	
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/src/wigolo/_local.py:205:16
+204	            try:
+205	                subprocess.run(
+206	                    ["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+207	                    check=False,
+208	                    capture_output=True,
+209	                )
+210	            except Exception:
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/src/wigolo/_local.py:205:16
+204	            try:
+205	                subprocess.run(
+206	                    ["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+207	                    check=False,
+208	                    capture_output=True,
+209	                )
+210	            except Exception:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/src/wigolo/_local.py:210:12
+209	                )
+210	            except Exception:
+211	                pass
+212	            try:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/src/wigolo/_local.py:214:12
+213	                proc.wait(timeout=_CLOSE_TERM_WAIT_S)
+214	            except Exception:
+215	                pass
+216	            return
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/src/wigolo/_local.py:234:8
+233	            proc.wait(timeout=_CLOSE_TERM_WAIT_S)
+234	        except Exception:
+235	            pass
+236	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/src/wigolo/_local.py:242:8
+241	    def _reader() -> None:
+242	        assert proc.stderr is not None
+243	        try:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/src/wigolo/_local.py:248:8
+247	                ring.append(line)
+248	        except Exception:
+249	            pass
+250	
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/src/wigolo/_local.py:286:15
+285	    try:
+286	        return subprocess.Popen(argv, **popen_kwargs)
+287	    except (FileNotFoundError, PermissionError, OSError) as exc:
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/conftest.py:13:0
+12	import socket
+13	import subprocess
+14	import sys
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/conftest.py:67:12
+66	                shutil.copytree(src, Path(d) / sub, dirs_exist_ok=True)
+67	            except Exception:
+68	                pass
+69	    yield d
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/conftest.py:75:13
+74	    try:
+75	        with urllib.request.urlopen(f"{base_url}/health", timeout=timeout) as resp:
+76	            return resp.getcode()
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/conftest.py:131:11
+130	        env.update(extra_env)
+131	    proc = subprocess.Popen(
+132	        ["node", str(DIST_INDEX), "serve", "--port", str(p), "--host", "127.0.0.1"],
+133	        stdout=subprocess.DEVNULL,
+134	        stderr=subprocess.PIPE,
+135	        env=env,
+136	        text=True,
+137	    )
+138	    handle = ServeHandle(proc, p, token)
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/conftest.py:131:11
+130	        env.update(extra_env)
+131	    proc = subprocess.Popen(
+132	        ["node", str(DIST_INDEX), "serve", "--port", str(p), "--host", "127.0.0.1"],
+133	        stdout=subprocess.DEVNULL,
+134	        stderr=subprocess.PIPE,
+135	        env=env,
+136	        text=True,
+137	    )
+138	    handle = ServeHandle(proc, p, token)
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:35:16
+34	                    shutil.copytree(src, Path(d) / sub, dirs_exist_ok=True)
+35	                except Exception:
+36	                    pass
+37	    return d
+
+--------------------------------------------------
+>> Issue: [B106:hardcoded_password_funcarg] Possible hardcoded password: 'test-bearer-tok'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b106_hardcoded_password_funcarg.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:61:8
+60	    data_dir = _fresh_data_dir(shared_data_dir)
+61	    h = spawn_serve(data_dir, token="test-bearer-tok")
+62	    try:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:132:4
+131	    res = any_client.call("search", query="wigolo test", max_results=3)
+132	    assert isinstance(res, dict)
+133	    assert "results" in res or "evidence" in res
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:133:4
+132	    assert isinstance(res, dict)
+133	    assert "results" in res or "evidence" in res
+134	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:138:4
+137	    res = any_client.call("fetch", url="https://example.com")
+138	    assert isinstance(res, dict)
+139	    assert "markdown" in res or "error" in res
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:139:4
+138	    assert isinstance(res, dict)
+139	    assert "markdown" in res or "error" in res
+140	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:146:4
+145	    )
+146	    assert "urls" in res
+147	    assert "pages" not in res
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:147:4
+146	    assert "urls" in res
+147	    assert "pages" not in res
+148	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:152:4
+151	    res = any_client.call("cache", stats=True)
+152	    assert "stats" in res
+153	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:158:4
+157	    res = any_client.call("extract", html=html, mode="tables")
+158	    assert "data" in res
+159	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:163:4
+162	    res = any_client.call("find_similar", concept="web scraping", include_web=False)
+163	    assert isinstance(res, dict)
+164	    assert "results" in res or "method" in res
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:164:4
+163	    assert isinstance(res, dict)
+164	    assert "results" in res or "method" in res
+165	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:171:4
+170	    )
+171	    assert isinstance(res, dict)
+172	    assert "report" in res or "brief" in res or "sources" in res
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:172:4
+171	    assert isinstance(res, dict)
+172	    assert "report" in res or "brief" in res or "sources" in res
+173	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:183:4
+182	    )
+183	    assert isinstance(res, dict)
+184	    assert "result" in res or "sources" in res or "warning" in res
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:184:4
+183	    assert isinstance(res, dict)
+184	    assert "result" in res or "sources" in res or "warning" in res
+185	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:191:4
+190	    )
+191	    assert "changed" in res
+192	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:196:4
+195	    res = any_client.call("watch", action="list")
+196	    assert "jobs" in res or "job" in res or "notice" in res
+197	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:207:4
+206	        c.cache(stats=True)
+207	    assert ei.value.status == 401
+208	    c.close()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:235:8
+234	        got_429 = [e for e in errs if isinstance(e, WigoloAPIError) and e.status == 429]
+235	        assert got_429, f"expected a 429, got {errs}"
+236	        assert got_429[0].retry_after == 5
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:236:8
+235	        assert got_429, f"expected a 429, got {errs}"
+236	        assert got_429[0].retry_after == 5
+237	        c1.close()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:255:8
+254	    if isinstance(ei.value, WigoloAPIError):
+255	        assert ei.value.status == 413
+256	    c.close()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration.py:264:4
+263	        c.search(query=[f"q{i}" for i in range(11)])
+264	    assert ei.value.status == 400
+265	    c.close()
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:37:13
+36	    try:
+37	        with urllib.request.urlopen(f"{base_url}/health", timeout=timeout) as r:
+38	            return r.getcode()
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:59:12
+58	                (Path(d) / sub).symlink_to(src, target_is_directory=True)
+59	            except Exception:
+60	                pass
+61	    monkeypatch.setenv("WIGOLO_DATA_DIR", d)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:71:8
+70	    try:
+71	        assert c._daemon is not None and c._daemon.owned is True
+72	        assert c._base_url == f"http://127.0.0.1:{port}"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:72:8
+71	        assert c._daemon is not None and c._daemon.owned is True
+72	        assert c._base_url == f"http://127.0.0.1:{port}"
+73	        # It works end to end.
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:75:8
+74	        res = c.cache(stats=True)
+75	        assert "stats" in res
+76	    finally:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:82:4
+81	    # on SIGTERM quickly.
+82	    assert elapsed < 8.0
+83	    # Port is free again.
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:85:4
+84	    time.sleep(0.5)
+85	    assert _health_code(f"http://127.0.0.1:{port}") is None
+86	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:98:8
+97	        # Reused, not owned.
+98	        assert c._daemon is not None and c._daemon.owned is False
+99	        res = c.cache(stats=True)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:100:8
+99	        res = c.cache(stats=True)
+100	        assert "stats" in res
+101	        # Closing a not-owned client must leave the daemon running.
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:104:8
+103	        time.sleep(0.3)
+104	        assert _health_code(handle.base_url) == 200
+105	    finally:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:133:16
+132	                    self.wfile.write(body)
+133	                except Exception:
+134	                    pass
+135	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:148:8
+147	            c.fetch(url=f"http://127.0.0.1:{slow_port}/", timeout=30)
+148	        except Exception:
+149	            pass
+150	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:156:8
+155	        # Wait until the daemon has reached our slow target.
+156	        assert slow_started.wait(timeout=15), "slow target never hit"
+157	        time.sleep(0.5)  # ensure the daemon is mid-request
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:164:8
+163	        # than hanging for the full 20s slow response.
+164	        assert elapsed < 12.0, f"close() took {elapsed:.1f}s — escalation failed"
+165	        time.sleep(0.5)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_integration_local.py:166:8
+165	        time.sleep(0.5)
+166	        assert _health_code(f"http://127.0.0.1:{port}") is None
+167	    finally:
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_package_build.py:9:0
+8	
+9	import subprocess
+10	import sys
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_package_build.py:36:8
+35	    with tempfile.TemporaryDirectory() as out:
+36	        subprocess.run(
+37	            [sys.executable, "-m", "build", "--wheel", "--outdir", out],
+38	            cwd=str(SDK_DIR),
+39	            check=True,
+40	            capture_output=True,
+41	        )
+42	        wheels = list(Path(out).glob("wigolo-*.whl"))
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_package_build.py:43:8
+42	        wheels = list(Path(out).glob("wigolo-*.whl"))
+43	        assert wheels, "no wheel produced"
+44	        with zipfile.ZipFile(wheels[0]) as zf:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_package_build.py:46:8
+45	            names = set(zf.namelist())
+46	        assert "wigolo/py.typed" in names, f"py.typed missing from wheel: {sorted(names)}"
+47	        for member in (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_package_build.py:55:12
+54	        ):
+55	            assert member in names, f"{member} missing from wheel"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_runtime_drift.py:22:4
+21	    # inside the checkout — a loud failure otherwise.
+22	    assert str(DIST_INDEX).startswith(str(WORKTREE_ROOT)), (
+23	        f"dist path {DIST_INDEX} escapes the checkout {WORKTREE_ROOT}"
+24	    )
+25	
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_runtime_drift.py:38:13
+37	    try:
+38	        with urllib.request.urlopen(f"{handle.base_url}/openapi.json", timeout=10) as r:
+39	            spec = json.loads(r.read().decode())
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_runtime_drift.py:56:4
+55	    manifest_paths = {spec["path"] for spec in MANIFEST.values()}
+56	    assert tool_paths == manifest_paths, (
+57	        f"server POST tool paths {sorted(tool_paths)} != manifest "
+58	        f"{sorted(manifest_paths)}"
+59	    )
+60	    # Sanity: exactly 10 tools.
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_runtime_drift.py:61:4
+60	    # Sanity: exactly 10 tools.
+61	    assert len(manifest_paths) == 10
+62	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_runtime_drift.py:84:8
+83	        props = set(schema.get("properties", {}).keys())
+84	        assert props == set(spec["params"]), (
+85	            f"{tool}: server props {sorted(props)} != manifest params "
+86	            f"{sorted(spec['params'])}"
+87	        )
+88	        required = set(schema.get("required", []) or [])
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_runtime_drift.py:89:8
+88	        required = set(schema.get("required", []) or [])
+89	        assert required == set(spec["required"]), (
+90	            f"{tool}: server required {sorted(required)} != manifest "
+91	            f"{sorted(spec['required'])}"
+92	        )
+93	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_runtime_drift.py:112:8
+111	        missing = set(spec["responseKeys"]) - res_props
+112	        assert not missing, (
+113	            f"{tool}: manifest responseKeys not in server 200 schema: "
+114	            f"{sorted(missing)}"
+115	        )
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_async.py:62:8
+61	            await asyncio.sleep(0.01)
+62	        assert started.is_set()
+63	        t0 = time.monotonic()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_async.py:73:4
+72	    # Cancel should return well before the 3s server delay.
+73	    assert elapsed < 1.0
+74	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:27:4
+26	def test_surface_parity_identical():
+27	    assert _public_methods(Client) == _public_methods(AsyncClient)
+28	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:33:8
+32	    for tool in MANIFEST:
+33	        assert tool in methods
+34	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:42:8
+41	        kw = [p for p in kw if p not in _SDK_LOCAL]
+42	        assert kw == spec["params"], f"{cls.__name__}.{tool}: {kw} != {spec['params']}"
+43	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:48:12
+47	        for local_kw in _SDK_LOCAL:
+48	            assert local_kw not in spec["params"], tool
+49	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:54:4
+53	    c = Client(base_url="http://explicit:1234")
+54	    assert c._base_url == "http://explicit:1234"
+55	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:60:4
+59	    c = Client()
+60	    assert c._base_url == "http://from-env:9999"
+61	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:65:4
+64	    c = Client()
+65	    assert c._base_url == "http://127.0.0.1:3333"
+66	
+
+--------------------------------------------------
+>> Issue: [B106:hardcoded_password_funcarg] Possible hardcoded password: 'explicit-tok'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b106_hardcoded_password_funcarg.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:70:8
+69	    monkeypatch.setenv("WIGOLO_API_TOKEN", "env-tok")
+70	    c = Client(token="explicit-tok")
+71	    assert c._token == "explicit-tok"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:71:4
+70	    c = Client(token="explicit-tok")
+71	    assert c._token == "explicit-tok"
+72	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'explicit-tok'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:71:23
+70	    c = Client(token="explicit-tok")
+71	    assert c._token == "explicit-tok"
+72	
+
+--------------------------------------------------
+>> Issue: [B106:hardcoded_password_funcarg] Possible hardcoded password: ''
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b106_hardcoded_password_funcarg.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:77:8
+76	    monkeypatch.setenv("WIGOLO_API_TOKEN", "env-tok")
+77	    c = Client(token="")
+78	    # Empty string is falsy -> no auth header, and env not consulted.
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:79:4
+78	    # Empty string is falsy -> no auth header, and env not consulted.
+79	    assert c._token in (None, "")
+80	    assert not c._token
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:80:4
+79	    assert c._token in (None, "")
+80	    assert not c._token
+81	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:86:4
+85	    c = Client()
+86	    assert c._token == "env-tok"
+87	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'env-tok'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:86:23
+85	    c = Client()
+86	    assert c._token == "env-tok"
+87	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:106:4
+105	    c = Client()
+106	    assert c._local is True
+107	    assert calls  # ensure_local_daemon was called
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:107:4
+106	    assert c._local is True
+107	    assert calls  # ensure_local_daemon was called
+108	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:114:4
+113	    c = Client(local=False, base_url="http://x:1")
+114	    assert c._local is False
+115	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_env_and_surface.py:129:4
+128	    c = Client(local=True, base_url="http://ignored:1")
+129	    assert c._base_url == "http://127.0.0.1:5555"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:34:4
+33	    monkeypatch.setenv("WIGOLO_CLI", json.dumps(["/usr/bin/thing", "--flag"]))
+34	    assert _resolve_command() == ["/usr/bin/thing", "--flag"]
+35	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:39:4
+38	    monkeypatch.setenv("WIGOLO_CLI", "/opt/my apps/wigolo bin")
+39	    assert _resolve_command() == ["/opt/my apps/wigolo bin"]
+40	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:53:4
+52	        _resolve_command()
+53	    assert "WIGOLO_CLI" in str(ei.value)
+54	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:60:8
+59	    try:
+60	        assert d.owned is True
+61	        assert d.base_url == f"http://127.0.0.1:{port}"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:61:8
+60	        assert d.owned is True
+61	        assert d.base_url == f"http://127.0.0.1:{port}"
+62	        # It should be healthy.
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:63:13
+62	        # It should be healthy.
+63	        with urllib.request.urlopen(f"{d.base_url}/health", timeout=2) as r:
+64	            assert r.getcode() == 200
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:64:12
+63	        with urllib.request.urlopen(f"{d.base_url}/health", timeout=2) as r:
+64	            assert r.getcode() == 200
+65	    finally:
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:70:8
+69	    with pytest.raises(Exception):
+70	        urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=1)
+71	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:80:8
+79	        second = ensure_local_daemon(token=None, port=port, command=_fake_cmd())
+80	        assert second.owned is False
+81	        # Closing the not-owned handle must NOT stop the daemon.
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:84:13
+83	        time.sleep(0.3)
+84	        with urllib.request.urlopen(f"{pre.base_url}/health", timeout=2) as r:
+85	            assert r.getcode() == 200
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:85:12
+84	        with urllib.request.urlopen(f"{pre.base_url}/health", timeout=2) as r:
+85	            assert r.getcode() == 200
+86	    finally:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:98:8
+97	            ensure_local_daemon(token=None, port=port, command=_fake_cmd())
+98	        assert "predates the REST API" in str(ei.value)
+99	    finally:
+
+--------------------------------------------------
+>> Issue: [B106:hardcoded_password_funcarg] Possible hardcoded password: 'server-tok'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b106_hardcoded_password_funcarg.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:106:10
+105	    # Daemon started WITH a token.
+106	    pre = ensure_local_daemon(token="server-tok", port=port, command=_fake_cmd())
+107	    try:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:112:8
+111	        msg = str(ei.value)
+112	        assert "bearer token" in msg
+113	        assert "WIGOLO_API_TOKEN" in msg or "WIGOLO_LOCAL_PORT" in msg
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:113:8
+112	        assert "bearer token" in msg
+113	        assert "WIGOLO_API_TOKEN" in msg or "WIGOLO_LOCAL_PORT" in msg
+114	    finally:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:124:4
+123	    msg = str(ei.value)
+124	    assert "wigolo serve" in msg
+125	    # stderr ring buffer content surfaced.
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:126:4
+125	    # stderr ring buffer content surfaced.
+126	    assert "refusing to start" in msg
+127	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:135:4
+134	        )
+135	    assert "WIGOLO_CLI" in str(ei.value)
+136	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:142:8
+141	    try:
+142	        assert c._base_url == f"http://127.0.0.1:{port}"
+143	        assert c._daemon is not None and c._daemon.owned is True
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:143:8
+142	        assert c._base_url == f"http://127.0.0.1:{port}"
+143	        assert c._daemon is not None and c._daemon.owned is True
+144	    finally:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:154:4
+153	        ensure_local_daemon(token=None, command=_fake_cmd())
+154	    assert "WIGOLO_LOCAL_PORT" in str(ei.value)
+155	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:160:4
+159	        ensure_local_daemon(token=None, port=70000, command=_fake_cmd())
+160	    assert "range" in str(ei.value).lower()
+161	    with pytest.raises(WigoloError):
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'super-secret-bearer-xyz'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:169:13
+168	    port = _free_port()
+169	    secret = "super-secret-bearer-xyz"
+170	    monkeypatch.setenv("FAKE_EXIT_IMMEDIATELY", "1")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_local.py:174:4
+173	    msg = str(ei.value)
+174	    assert secret not in msg
+
+--------------------------------------------------
+>> Issue: [B106:hardcoded_password_funcarg] Possible hardcoded password: 'secret-tok'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b106_hardcoded_password_funcarg.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:88:8
+87	    base_url, state = server
+88	    c = Client(base_url=base_url, token="secret-tok")
+89	    state.body = {"results": []}
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:91:4
+90	    c.search(query="x")
+91	    assert state.last_headers.get("Authorization") == "Bearer secret-tok"
+92	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:99:4
+98	    c.search(query="x")
+99	    assert "Authorization" not in state.last_headers
+100	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:107:4
+106	    c.search(query="hello", max_results=3)
+107	    assert state.last_body == {"query": "hello", "max_results": 3}
+108	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:123:4
+122	    err = ei.value
+123	    assert err.status == 400
+124	    assert err.error == "bad request"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:124:4
+123	    assert err.status == 400
+124	    assert err.error == "bad request"
+125	    assert err.error_reason == "validation"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:125:4
+124	    assert err.error == "bad request"
+125	    assert err.error_reason == "validation"
+126	    assert err.stage == "input"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:126:4
+125	    assert err.error_reason == "validation"
+126	    assert err.stage == "input"
+127	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:137:4
+136	        c.search(query="x")
+137	    assert ei.value.status == 429
+138	    assert ei.value.retry_after == 5
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:138:4
+137	    assert ei.value.status == 429
+138	    assert ei.value.retry_after == 5
+139	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:148:4
+147	        c.search(query="x")
+148	    assert ei.value.status == 500
+149	    assert "internal error" in str(ei.value)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:149:4
+148	    assert ei.value.status == 500
+149	    assert "internal error" in str(ei.value)
+150	    # No envelope -> error field stays None.
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:151:4
+150	    # No envelope -> error field stays None.
+151	    assert ei.value.error is None
+152	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:160:4
+159	    res = c.search(query="x")
+160	    assert res["warning"] == "degraded"
+161	    assert res["error"] == "partial failure"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:161:4
+160	    assert res["warning"] == "degraded"
+161	    assert res["error"] == "partial failure"
+162	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:169:4
+168	        c.search(query="x", timeout=2)
+169	    assert "local_client()" in str(ei.value)
+170	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:190:8
+189	        getattr(c, tool)(**kwargs)
+190	        assert captured["timeout"] == float(spec["default_timeout_s"]), tool
+191	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:206:4
+205	    c.search(query="x", timeout=7)
+206	    assert captured["timeout"] == 7
+207	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:222:4
+221	    c.search(query="x")
+222	    assert captured["timeout"] == 42
+223	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:230:4
+229	    res = c.health()
+230	    assert res["status"] == "healthy"
+231	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:242:4
+241	    res = c.health()
+242	    assert res["status"] == "down"
+243	    assert res["searxng"] == "unavailable"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:243:4
+242	    assert res["status"] == "down"
+243	    assert res["searxng"] == "unavailable"
+244	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:254:4
+253	        c.health()
+254	    assert ei.value.status == 500
+255	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:266:4
+265	        c.search(query="x")
+266	    assert "non-JSON" in str(ei.value)
+267	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:274:4
+273	    res = c.crawl(url="https://example.com", strategy="map")
+274	    assert "urls" in res and "pages" not in res
+275	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/sdks/python/tests/test_unit_transport.py:290:4
+289	    res = c.search(query="x")
+290	    assert res == {"results": []}
+
+--------------------------------------------------
+>> Issue: [B106:hardcoded_password_funcarg] Possible hardcoded password: '<pad>'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b106_hardcoded_password_funcarg.html
+   Location: /Users/mp3wizard/Public/Agent Search/wigolo/tests/fixtures/dump_tokens.py:61:12
+60	            tok.enable_truncation(max_length=max_length, strategy='only_second')
+61	            tok.enable_padding(length=max_length, pad_id=1, pad_token='<pad>')
+62	        finally:
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 5672
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 310
+		Medium: 6
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 11
+		High: 305
+Files skipped (0):

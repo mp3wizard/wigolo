@@ -1,0 +1,80 @@
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;34m============================================================[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;34m  MCP Data Exfiltration Scanner v1.0[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;34m============================================================[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+Scan target: /Users/mp3wizard/Public/Agent Search/wigolo
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+Report: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+MCP configs found: 2
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+Skill files found: 24
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;34m[1/6] Scanning MCP tool descriptions for exfiltration instructions...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;32m  No tool description poisoning detected[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;34m[2/6] Scanning MCP server outbound data flow...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;32m  No suspicious outbound data flow detected[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;34m[3/6] Scanning skill-level exfiltration chains...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;32m  No exfiltration chains detected[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;34m[4/6] Scanning for encoded/obfuscated exfiltration payloads...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;32m  No encoded/obfuscated exfiltration detected[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;34m[5/6] Scanning environment variable leaking via MCP servers...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;32m  No environment variable leaking detected[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;34m[6/6] Verifying source trust for MCP servers and skills...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;32m  All sources verified or no concerns[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;34m============================================================[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;34m  MCP Exfiltration Scan Results[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;34m============================================================[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+[0;32mNo MCP exfiltration risks detected.[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+RISK SCORE: 0/100
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+VERDICT: CLEAN
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+Coverage note: This scanner checks locally-configured MCP servers, skills,
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+and plugin files. For runtime MCP tool description analysis, use mcp-scan (opt-in).
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt: Operation not permitted
+Full report saved to: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/mcp-exfil-20260718_195549.txt

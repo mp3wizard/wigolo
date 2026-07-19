@@ -1,0 +1,150 @@
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34mSkill Security Tester v2.0[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m==========================[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+Testing: /Users/mp3wizard/Public/Agent Search/wigolo/skills/wigolo-agent/SKILL.md
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+Report: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m[1/13] Acquiring skill file...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+  Copying local file...
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;32m  Skill acquired (89 lines)[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m[2/13] Scanning for dangerous patterns...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;32m  No dangerous patterns found[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m[3/13] Checking for code obfuscation...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;32m  No obfuscation detected[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m[4/13] Analyzing network calls...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+  Found 3 unique URLs:
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[1;33m    UNKNOWN: https://contentful.com/pricing[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;32m    TRUSTED: https://github.com/KnockOutEZ/wigolo[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[1;33m    UNKNOWN: https://sanity.io/pricing[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m[5/13] Checking file operations...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;32m  No file operations[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m[6/13] Checking credential access...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;32m  No credential access detected[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m[7/13] Checking external dependencies...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;32m  No external dependencies[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m[8/13] Checking privilege requirements...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;32m  No privilege escalation[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m[9/13] Extracting metadata...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+  Skill name: wigolo-agent
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+  Description: |...
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+  License: AGPL-3.0-only
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[1;33m    Non-standard license[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+  Author: KnockOutEZ
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m[10/13] Checking allowed tools...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;32m  No allowed-tools declared (prompt-only skill, -10 risk points)[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m[11/13] Checking for prompt injection patterns...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;32m  No prompt injection patterns detected[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m[12/13] Analyzing code complexity...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+  Bash code blocks: 0
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+  Python code blocks: 0
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+  JS/TS code blocks: 2
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+  Executable lines: ~0
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m[13/13] Calculating final risk score...[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m==============================[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m    FINAL SECURITY REPORT     [0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;34m==============================[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+OVERALL RISK SCORE: 10/100
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+[0;32mVERDICT: LOW RISK[0m
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+   Generally safe to use with normal precautions
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+RECOMMENDATION: APPROVE
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+Analysis Summary:
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+   - Lines analyzed: 89
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+   - Dangerous patterns: 0
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+   - Prompt injection patterns: 0
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+   - Network URLs: 3
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+   - File operations: 0
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+   - Credential access: 0
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+Full report saved to: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt
+tee: /Users/mp3wizard/.codex/plugins/cache/claude-code-security-plugins/claude-code-security-plugins/1.7.1/.claude/skills/security-scanner/scripts/../reports/test-20260718_195548.txt: Operation not permitted
+

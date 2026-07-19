@@ -1,0 +1,11 @@
+Scanning dir /Users/mp3wizard/Public/Agent Search/wigolo
+Starting filesystem walk for root: /
+Scanned /Users/mp3wizard/Public/Agent Search/wigolo/sdks/typescript/package-lock.json file and found 76 packages
+Scanned /Users/mp3wizard/Public/Agent Search/wigolo/package-lock.json file and found 703 packages
+Scanned /Users/mp3wizard/Public/Agent Search/wigolo/examples/vercel-ai-sdk-tools/package-lock.json file and found 24 packages
+Scanned /Users/mp3wizard/Public/Agent Search/wigolo/examples/sdk-typescript-research/package-lock.json file and found 1 package
+Scanned /Users/mp3wizard/Public/Agent Search/wigolo/packages/wigolo-vercel-ai-sdk/package-lock.json file and found 72 packages
+Scanned /Users/mp3wizard/Public/Agent Search/wigolo/site/package-lock.json file and found 506 packages
+End status: 264 dirs visited, 1936 inodes visited, 6 Extract calls, 79.892209ms elapsed, 79.893ms wall time
+error when retrieving vulns: max retries exceeded: attempt 4: request failed: Post "https://api.osv.dev/v1/querybatch": dial tcp: lookup api.osv.dev: no such host
+max retries exceeded: attempt 4: request failed: Post "https://api.osv.dev/v1/querybatch": dial tcp: lookup api.osv.dev: no such host

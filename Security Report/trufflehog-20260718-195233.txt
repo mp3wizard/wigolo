@@ -1,0 +1,59 @@
+🐷🔑🐷  TruffleHog. Unearth your secrets. 🐷🔑🐷
+
+2026-07-18T19:53:30+07:00	error	trufflehog	error cleaning temporary artifacts	{"error": "error getting jobs PIDs: operation not permitted"}
+2026-07-18T19:53:31+07:00	info-0	trufflehog	running source	{"source_manager_worker_id": "pv8gv", "with_units": true}
+2026-07-18T19:53:31+07:00	info-0	trufflehog	scanning repo	{"source_manager_worker_id": "pv8gv", "unit_kind": "dir", "unit": "/var/folders/l4/ncm6zgrd36n9m26knx1f79rr0000gn/T/trufflehog-17411-2502942373", "repo": "file:///Users/mp3wizard/Public/Agent%20Search/wigolo"}
+Found unverified result 🐷🔑❓
+Verification issue: lookup proxy.example.com: no such host
+Detector Type: URI
+Decoder Type: HTML
+Raw result: https://user:pass@proxy.example.com:8443
+Commit: b006143142f032d8c08306e803b3917032e0b194
+Email: KnockOutEZ <ktowhid20@gmail.com>
+File: docs/self-hosting.md
+Line: 75
+Repository: file:///Users/mp3wizard/Public/Agent%20Search/wigolo
+Repository_local_path: /var/folders/l4/ncm6zgrd36n9m26knx1f79rr0000gn/T/trufflehog-17411-2502942373
+Timestamp: 2026-07-17 15:09:59 +0000
+
+Found unverified result 🐷🔑❓
+Verification issue: lookup solver.local: no such host
+Detector Type: URI
+Decoder Type: PLAIN
+Raw result: http://s-user:s-pass@solver.local:8191
+Commit: e7d3718845d535510aff5310d95323419b813a51
+Email: KnockOutEZ <ktowhid20@gmail.com>
+File: tests/unit/config/proxy-credential-persistence.test.ts
+Line: 59
+Repository: file:///Users/mp3wizard/Public/Agent%20Search/wigolo
+Repository_local_path: /var/folders/l4/ncm6zgrd36n9m26knx1f79rr0000gn/T/trufflehog-17411-2502942373
+Timestamp: 2026-07-17 01:22:47 +0000
+
+Found unverified result 🐷🔑❓
+Verification issue: lookup proxy.wizard.local: no such host
+Detector Type: URI
+Decoder Type: PLAIN
+Raw result: http://wiz:pass@proxy.wizard.local:3128
+Commit: e7d3718845d535510aff5310d95323419b813a51
+Email: KnockOutEZ <ktowhid20@gmail.com>
+File: tests/unit/config/proxy-credential-persistence.test.ts
+Line: 128
+Repository: file:///Users/mp3wizard/Public/Agent%20Search/wigolo
+Repository_local_path: /var/folders/l4/ncm6zgrd36n9m26knx1f79rr0000gn/T/trufflehog-17411-2502942373
+Timestamp: 2026-07-17 01:22:47 +0000
+
+Found unverified result 🐷🔑❓
+Verification issue: lookup reader.example.com: no such host
+Detector Type: URI
+Decoder Type: PLAIN
+Raw result: https://r-user:r-pass@reader.example.com
+Commit: e7d3718845d535510aff5310d95323419b813a51
+Email: KnockOutEZ <ktowhid20@gmail.com>
+File: tests/unit/config/proxy-credential-persistence.test.ts
+Line: 60
+Repository: file:///Users/mp3wizard/Public/Agent%20Search/wigolo
+Repository_local_path: /var/folders/l4/ncm6zgrd36n9m26knx1f79rr0000gn/T/trufflehog-17411-2502942373
+Timestamp: 2026-07-17 01:22:47 +0000
+
+2026-07-18T19:53:32+07:00	error	trufflehog	error cleaning temp artifacts	{"error": "error getting jobs PIDs: operation not permitted"}
+2026-07-18T19:53:32+07:00	info-0	trufflehog	finished scanning	{"chunks": 15300, "bytes": 16829343, "verified_secrets": 0, "unverified_secrets": 4, "scan_duration": "1.187987667s", "trufflehog_version": "3.95.9", "verification_caching": {"Hits":0,"Misses":20,"HitsWasted":0,"AttemptsSaved":0,"VerificationTimeSpentMS":1}}
