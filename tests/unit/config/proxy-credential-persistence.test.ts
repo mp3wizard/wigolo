@@ -10,6 +10,7 @@ import {
   _setCredentialKeychainForTests,
 } from '../../../src/persisted-config.js';
 import { saveInitConfig, readInitConfig } from '../../../src/cli/tui/utils/config-writer.js';
+import { inlineCredentialUrl } from '../../helpers/credential-url.js';
 
 let dir: string;
 let store: Map<string, string>;
@@ -40,7 +41,7 @@ describe('write path — proxy/solver/reader inline credentials', () => {
   it('strips inline user:pass from proxyUrl before persisting; keychain holds the cred', () => {
     const path = join(dir, 'config.json');
     writePersistedConfig(path, {
-      settings: { proxyUrl: 'http://alice:s3cret@proxy.example.com:8080' },
+      settings: { proxyUrl: inlineCredentialUrl('http://proxy.example.com:8080') },
     });
 
     const onDisk = readFileSync(path, 'utf-8');
@@ -49,22 +50,22 @@ describe('write path — proxy/solver/reader inline credentials', () => {
     expect(onDisk).toContain('proxy.example.com:8080');
 
     // Keychain has the userinfo under the per-field key.
-    expect(store.get('proxyUrl-cred')).toBe('alice:s3cret');
+    expect(store.get('proxyUrl-cred')).toBe('fixture-user:fixture-pass');
   });
 
   it('splits solverUrl and hostedReaderUrl credentials to distinct keychain keys', () => {
     const path = join(dir, 'config.json');
     writePersistedConfig(path, {
       settings: {
-        solverUrl: 'http://s-user:s-pass@solver.local:8191',
-        hostedReaderUrl: 'https://r-user:r-pass@reader.example.com',
+        solverUrl: inlineCredentialUrl('http://solver.local:8191', 'solver-user', 'solver-pass'),
+        hostedReaderUrl: inlineCredentialUrl('https://reader.example.com', 'reader-user', 'reader-pass'),
       },
     });
     const onDisk = readFileSync(path, 'utf-8');
     expect(onDisk).not.toContain('s-pass');
     expect(onDisk).not.toContain('r-pass');
-    expect(store.get('solverUrl-cred')).toBe('s-user:s-pass');
-    expect(store.get('hostedReaderUrl-cred')).toBe('r-user:r-pass');
+    expect(store.get('solverUrl-cred')).toBe('solver-user:solver-pass');
+    expect(store.get('hostedReaderUrl-cred')).toBe('reader-user:reader-pass');
   });
 
   it('leaves a credential-free URL untouched and clears any stale keychain cred', () => {
@@ -90,7 +91,7 @@ describe('write path — proxy/solver/reader inline credentials', () => {
     });
     const path = join(dir, 'config.json');
     writePersistedConfig(path, {
-      settings: { proxyUrl: 'http://alice:s3cret@proxy.example.com:8080' },
+      settings: { proxyUrl: inlineCredentialUrl('http://proxy.example.com:8080') },
     });
     const onDisk = readFileSync(path, 'utf-8');
     expect(onDisk).not.toContain('s3cret');
@@ -106,7 +107,7 @@ describe('read path — hand-edited config.json with inline credentials', () => 
       path,
       JSON.stringify({
         version: 1,
-        settings: { proxyUrl: 'http://hand:edited@proxy.example.com:8080' },
+        settings: { proxyUrl: inlineCredentialUrl('http://proxy.example.com:8080', 'hand-user', 'edited-pass') },
       }),
     );
     resetPersistedConfig();
@@ -125,11 +126,14 @@ describe('TUI wizard path (saveInitConfig) — proxy survives, cred to keychain'
     // saveInitConfig → writePersistedConfig. proxyUrl is NOT denylisted, so
     // the bare host must survive to config.json (the historical collision was
     // the denylist silently dropping it).
-    saveInitConfig(dir, { proxyUrl: 'http://wiz:pass@proxy.wizard.local:3128', useProxy: true });
+    saveInitConfig(dir, {
+      proxyUrl: inlineCredentialUrl('http://proxy.wizard.local:3128', 'wizard-user', 'wizard-pass'),
+      useProxy: true,
+    });
     const settings = readInitConfig(dir);
     expect(settings.proxyUrl).toBe('http://proxy.wizard.local:3128/');
     expect(settings.useProxy).toBe(true);
-    expect(store.get('proxyUrl-cred')).toBe('wiz:pass');
+    expect(store.get('proxyUrl-cred')).toBe('wizard-user:wizard-pass');
   });
 
   it('a wizard-set credential-free proxy survives verbatim', () => {

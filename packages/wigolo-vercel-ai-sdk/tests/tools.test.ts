@@ -23,12 +23,12 @@ function makeMockClient(response: Record<string, unknown> = {}): WigoloMcpClient
 }
 
 describe('createWebSearchTool', () => {
-  it('returns a tool with description and parameters', () => {
+  it('returns a tool with description and input schema', () => {
     const client = makeMockClient();
     const tool = createWebSearchTool(client);
     expect(tool.description).toBeDefined();
     expect(tool.description!.length).toBeGreaterThan(10);
-    expect(tool.parameters).toBeDefined();
+    expect(tool.inputSchema).toBeDefined();
   });
 
   it('execute calls client.callTool with search', async () => {
@@ -58,11 +58,11 @@ describe('createWebSearchTool', () => {
 });
 
 describe('createWebFetchTool', () => {
-  it('returns a tool with description and parameters', () => {
+  it('returns a tool with description and input schema', () => {
     const client = makeMockClient();
     const tool = createWebFetchTool(client);
     expect(tool.description!.length).toBeGreaterThan(10);
-    expect(tool.parameters).toBeDefined();
+    expect(tool.inputSchema).toBeDefined();
   });
 
   it('execute calls client.callTool with fetch', async () => {
@@ -181,12 +181,12 @@ describe('createWigoloTools', () => {
     expect(tools.agent).toBeDefined();
   });
 
-  it('each tool has description and parameters', () => {
+  it('each tool has description and input schema', () => {
     const client = makeMockClient();
     const tools = createWigoloTools(client);
     for (const [name, tool] of Object.entries(tools)) {
       expect(tool.description, `${name} should have description`).toBeDefined();
-      expect(tool.parameters, `${name} should have parameters`).toBeDefined();
+      expect(tool.inputSchema, `${name} should have an input schema`).toBeDefined();
     }
   });
 });

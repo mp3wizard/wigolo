@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { connectScrapingBrowser } from '../../../src/fetch/scraping-browser.js';
+import { inlineCredentialUrl } from '../../helpers/credential-url.js';
 
 /**
  * Both opt-in browser paths could strand a live browser:
@@ -21,7 +22,7 @@ describe('scraping-browser never strands a browser that arrives late', () => {
     ) as never;
 
     const handle = await connectScrapingBrowser({
-      wss: 'wss://user:pass@host.example:9222',
+      wss: inlineCredentialUrl('wss://host.example:9222'),
       timeoutMs: 20,
       connect,
     });

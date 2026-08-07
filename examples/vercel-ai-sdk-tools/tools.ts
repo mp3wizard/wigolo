@@ -29,8 +29,9 @@ const tools = createWigoloTools(client);
 
 console.log(`\nregistered ${Object.keys(tools).length} tools:\n`);
 for (const [name, t] of Object.entries(tools)) {
-  const params = t.parameters instanceof z.ZodObject ? Object.keys(t.parameters.shape) : [];
-  const firstSentence = (t.description ?? '').split('. ')[0];
+  const params = t.inputSchema instanceof z.ZodObject ? Object.keys(t.inputSchema.shape) : [];
+  const description = typeof t.description === 'string' ? t.description : '';
+  const firstSentence = description.split('. ')[0];
   console.log(`- ${name}(${params.slice(0, 4).join(', ')}${params.length > 4 ? ', ...' : ''})`);
   console.log(`    ${firstSentence}.`);
 }

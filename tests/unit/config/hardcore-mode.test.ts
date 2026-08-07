@@ -8,6 +8,7 @@ import {
   _setCredentialKeychainForTests,
   SETTINGS_SECRETS_DENYLIST,
 } from '../../../src/persisted-config.js';
+import { inlineCredentialUrl } from '../../helpers/credential-url.js';
 
 const HARDCORE_ENV_KEYS = [
   'WIGOLO_HARDCORE',
@@ -228,9 +229,9 @@ describe('config — hardcore knob env / persisted / normalize', () => {
 
 describe('config — scrapingBrowserWss credential URL', () => {
   it('reads WIGOLO_SCRAPING_BROWSER_WSS verbatim from env (with inline creds)', () => {
-    process.env.WIGOLO_SCRAPING_BROWSER_WSS = 'wss://user:pass@brd.example.com:9222';
+    process.env.WIGOLO_SCRAPING_BROWSER_WSS = inlineCredentialUrl('wss://brd.example.com:9222');
     resetConfig();
-    expect(getConfig().scrapingBrowserWss).toBe('wss://user:pass@brd.example.com:9222');
+    expect(getConfig().scrapingBrowserWss).toBe(inlineCredentialUrl('wss://brd.example.com:9222'));
   });
 
   it('recomposes credential-free config.json host with keychain userinfo', () => {
@@ -241,7 +242,9 @@ describe('config — scrapingBrowserWss credential URL', () => {
     store.set('scrapingBrowserWss-cred', 'brduser:brdpass');
     resetPersistedConfig();
     resetConfig();
-    expect(getConfig().scrapingBrowserWss).toBe('wss://brduser:brdpass@brd.example.com:9222/');
+    expect(getConfig().scrapingBrowserWss).toBe(
+      inlineCredentialUrl('wss://brd.example.com:9222', 'brduser', 'brdpass'),
+    );
   });
 
   it('is present in the persisted-config secrets denylist', () => {

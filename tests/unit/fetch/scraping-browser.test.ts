@@ -5,6 +5,7 @@ import {
   type CdpConnector,
 } from '../../../src/fetch/scraping-browser.js';
 import type { Logger } from '../../../src/logger.js';
+import { inlineCredentialUrl } from '../../helpers/credential-url.js';
 
 // A minimal Browser stub: only close() is exercised by the handle. Cast through
 // the real type so the module's Browser return contract is honoured.
@@ -37,7 +38,7 @@ function makeCapturingLogger(): {
   return { logger, lines };
 }
 
-const CRED_WSS = 'wss://user-abc123:secret-token@brd.superproxy.io:9222';
+const CRED_WSS = inlineCredentialUrl('wss://brd.superproxy.io:9222');
 
 describe('connectScrapingBrowser — OFF by default', () => {
   it('returns null and never calls the connector when wss is null', async () => {
@@ -67,7 +68,7 @@ describe('connectScrapingBrowser — scheme validation', () => {
     const connect = vi.fn<CdpConnector>();
     const { logger, lines } = makeCapturingLogger();
     const out = await connectScrapingBrowser({
-      wss: 'http://user:pass@brd.superproxy.io:9222',
+      wss: inlineCredentialUrl('http://brd.superproxy.io:9222'),
       connect,
       logger,
     });

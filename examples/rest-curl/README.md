@@ -64,7 +64,7 @@ the daemon requires `Authorization: Bearer <token>` on `/v1/*` and
 $ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3477/v1/tools
 401
 $ curl -s -o /dev/null -w '%{http_code}\n' \
-    -H 'Authorization: Bearer wigolo-demo-token' http://127.0.0.1:3477/v1/tools
+    -H "Authorization: Bearer ${WIGOLO_API_TOKEN}" http://127.0.0.1:3477/v1/tools
 200
 ```
 

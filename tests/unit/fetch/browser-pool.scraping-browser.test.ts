@@ -83,6 +83,7 @@ vi.mock('../../../src/fetch/scraping-browser.js', () => ({
 }));
 
 import { MultiBrowserPool } from '../../../src/fetch/browser-pool.js';
+import { inlineCredentialUrl } from '../../helpers/credential-url.js';
 
 function resetState() {
   state.launchCalls = 0;
@@ -117,7 +118,7 @@ describe('hosted scraping-browser wiring (opt-in, OFF by default)', () => {
   });
 
   it('when scrapingBrowserWss is set, the fetch routes the wss through the connector (no local launch)', async () => {
-    process.env.WIGOLO_SCRAPING_BROWSER_WSS = 'wss://user:pass@hosted.example/cdp';
+    process.env.WIGOLO_SCRAPING_BROWSER_WSS = inlineCredentialUrl('wss://hosted.example/cdp');
     resetConfig();
     const pool = new MultiBrowserPool();
 
@@ -126,7 +127,7 @@ describe('hosted scraping-browser wiring (opt-in, OFF by default)', () => {
 
     // The configured wss was handed to the hosted connector...
     expect(state.scrapingConnectCalls.length).toBe(1);
-    expect(state.scrapingConnectCalls[0].wss).toBe('wss://user:pass@hosted.example/cdp');
+    expect(state.scrapingConnectCalls[0].wss).toBe(inlineCredentialUrl('wss://hosted.example/cdp'));
     // ...and no local browser was launched (the hosted browser drove the fetch).
     expect(state.launchCalls).toBe(0);
 

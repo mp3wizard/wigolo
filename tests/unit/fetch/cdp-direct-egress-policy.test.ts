@@ -8,6 +8,7 @@ import {
   type CdpTransport,
 } from '../../../src/fetch/cdp-direct.js';
 import type { LookupAll } from '../../../src/watch/ssrf.js';
+import { inlineCredentialUrl } from '../../helpers/credential-url.js';
 
 /**
  * The raw-CDP rung spawns its own browser, which means it bypasses BOTH of the
@@ -93,7 +94,7 @@ describe('cdp-direct honours the configured egress policy (H1)', () => {
     // Chrome's --proxy-server takes no inline credentials. Egressing direct
     // would defeat the proxy, so the rung declines and the caller falls back.
     process.env.USE_PROXY = 'true';
-    process.env.PROXY_URL = 'http://user:pass@proxy.example.com:8080';
+    process.env.PROXY_URL = inlineCredentialUrl('http://proxy.example.com:8080');
     resetConfig();
 
     const res = await cdpDirectFetch('https://example.com/', { lookup: publicLookup });

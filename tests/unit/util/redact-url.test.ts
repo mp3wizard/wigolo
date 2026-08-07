@@ -1,11 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { redactUrl } from '../../../src/util/redact-url.js';
+import { inlineCredentialUrl } from '../../helpers/credential-url.js';
 
 describe('redactUrl', () => {
   it('strips inline userinfo (user:pass@)', () => {
-    const out = redactUrl('https://alice:s3cret@proxy.example.com:8080/path');
-    expect(out).not.toContain('alice');
-    expect(out).not.toContain('s3cret');
+    const out = redactUrl(`${inlineCredentialUrl('https://proxy.example.com:8080')}/path`);
+    expect(out).not.toContain('fixture-user');
+    expect(out).not.toContain('fixture-pass');
     expect(out).toContain('proxy.example.com:8080');
   });
 

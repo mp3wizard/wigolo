@@ -14,7 +14,7 @@ export function createWebSearchTool(client: WigoloMcpClient) {
     description:
       'Search the web for information on any topic. Returns titles, URLs, relevance scores, ' +
       'and full extracted markdown content. Supports domain filtering, date ranges, and categories.',
-    parameters: z.object({
+    inputSchema: z.object({
       query: z.string().describe('Search query — use keywords, not natural language questions'),
       max_results: z.number().int().min(1).max(20).optional().describe('Max results (default 5)'),
       include_domains: z.array(z.string()).optional().describe('Only return results from these domains'),
@@ -50,7 +50,7 @@ export function createWebFetchTool(client: WigoloMcpClient) {
     description:
       'Fetch a specific web page and return clean markdown content. Supports JavaScript rendering, ' +
       'section extraction (extract only content under a heading), and authenticated browsing.',
-    parameters: z.object({
+    inputSchema: z.object({
       url: z.string().url().describe('URL to fetch'),
       section: z.string().optional().describe('Extract content under this heading only'),
       render_js: z.enum(['auto', 'always', 'never']).optional().describe('JS rendering: auto (default), always (force browser), never (HTTP only)'),
@@ -78,7 +78,7 @@ export function createWebCrawlTool(client: WigoloMcpClient) {
     description:
       'Crawl a website starting from a URL. Supports BFS, DFS, sitemap (fastest for doc sites), ' +
       'and map (URL-only discovery) strategies. Returns pages with titles and markdown content.',
-    parameters: z.object({
+    inputSchema: z.object({
       url: z.string().url().describe('Seed URL to start crawling from'),
       strategy: z.enum(['bfs', 'dfs', 'sitemap', 'map']).optional().describe('Crawl strategy (default: bfs). Use sitemap for doc sites, map for URL discovery only'),
       max_depth: z.number().int().min(0).optional().describe('Maximum link depth (default 2)'),
@@ -108,7 +108,7 @@ export function createFindSimilarTool(client: WigoloMcpClient) {
     description:
       'Find pages semantically similar to a given URL or text from the local cache. ' +
       'No network calls — uses embedding-based similarity over previously fetched content.',
-    parameters: z.object({
+    inputSchema: z.object({
       url: z.string().optional().describe('URL to find similar pages for'),
       text: z.string().optional().describe('Text to find similar pages for'),
       max_results: z.number().int().min(1).max(20).optional().describe('Max results (default 5)'),
@@ -133,7 +133,7 @@ export function createResearchTool(client: WigoloMcpClient) {
     description:
       'Deep multi-step research on a topic. Automatically plans search queries, fetches pages, ' +
       'cross-references findings, and returns a structured research report with citations.',
-    parameters: z.object({
+    inputSchema: z.object({
       topic: z.string().describe('Research topic or question'),
       max_depth: z.number().int().min(1).max(10).optional().describe('Research depth: 2=quick, 3=standard, 5=thorough'),
       max_sources: z.number().int().min(1).optional().describe('Maximum sources to consult'),
@@ -157,7 +157,7 @@ export function createAgentTool(client: WigoloMcpClient) {
     description:
       'Autonomous web agent that breaks down complex goals into search/fetch/extract steps. ' +
       'Handles multi-hop reasoning, follow-up queries, and iterative refinement.',
-    parameters: z.object({
+    inputSchema: z.object({
       goal: z.string().describe('The goal or question to investigate'),
       max_steps: z.number().int().min(1).max(50).optional().describe('Maximum agent steps (default 10)'),
     }),

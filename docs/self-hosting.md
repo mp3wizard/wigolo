@@ -72,7 +72,10 @@ The opt-in workaround for legitimate research that keeps hitting this wall is ro
 
 ```bash
 wigolo config --set useProxy=true
-PROXY_URL=https://user:pass@proxy.example.com:8443 wigolo serve
+PROXY_URL=https://proxy.example.com:8443 wigolo serve
+
+For authenticated proxies, provide credentials through the platform keychain or
+your process environment; do not commit credentials in shell snippets or config files.
 ```
 
 Proxy credentials never persist to disk — the userinfo is moved to the OS keychain and only the credential-free URL is stored. Politeness still applies through a proxy: robots.txt on by default, per-domain rate limits, research-grade volumes.

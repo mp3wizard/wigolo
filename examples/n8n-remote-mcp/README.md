@@ -72,7 +72,7 @@ means in practice:
 
 ```bash
 curl -s -X POST http://YOUR-WIGOLO-HOST:3477/v1/search \
-  -H 'Authorization: Bearer wigolo-demo-token' \
+  -H "Authorization: Bearer ${WIGOLO_API_TOKEN}" \
   -H 'Content-Type: application/json' \
   -d '{"query": "typescript satisfies operator", "max_results": 3, "include_content": false}'
 ```
@@ -84,7 +84,7 @@ response: `"serverInfo": {"name": "wigolo", "version": "0.2.0"}`):
 curl -s -X POST http://YOUR-WIGOLO-HOST:3477/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
-  -H 'Authorization: Bearer wigolo-demo-token' \
+  -H "Authorization: Bearer ${WIGOLO_API_TOKEN}" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"my-client","version":"0.0.1"}}}'
 ```
 

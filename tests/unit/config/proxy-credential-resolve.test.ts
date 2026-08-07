@@ -7,6 +7,14 @@ import {
   resetPersistedConfig,
   _setCredentialKeychainForTests,
 } from '../../../src/persisted-config.js';
+import { inlineCredentialUrl } from '../../helpers/credential-url.js';
+
+const PROXY_WITH_CREDENTIALS = inlineCredentialUrl('http://proxy.example.com:8080');
+const ENV_PROXY_WITH_CREDENTIALS = inlineCredentialUrl(
+  'http://proxy.example.com:8080',
+  'env-user',
+  'env-pass',
+);
 
 const originalEnv = process.env;
 let dir: string;
@@ -64,21 +72,21 @@ describe('config — credential recompose from keychain', () => {
       join(dir, 'config.json'),
       JSON.stringify({ version: 1, settings: { proxyUrl: 'http://proxy.example.com:8080/' } }),
     );
-    store.set('proxyUrl-cred', 'alice:s3cret');
+    store.set('proxyUrl-cred', 'fixture-user:fixture-pass');
     resetPersistedConfig();
     resetConfig();
     const cfg = getConfig();
-    expect(cfg.proxyUrl).toBe('http://alice:s3cret@proxy.example.com:8080/');
+    expect(cfg.proxyUrl).toBe(PROXY_WITH_CREDENTIALS);
   });
 
   it('does NOT recompose when a value already carries userinfo (env, trusted)', () => {
     // An env-provided proxy is trusted/ephemeral and used verbatim; keychain is
     // not consulted to double-apply a credential.
-    process.env.PROXY_URL = 'http://env-user:env-pass@proxy.example.com:8080';
+    process.env.PROXY_URL = ENV_PROXY_WITH_CREDENTIALS;
     store.set('proxyUrl-cred', 'other:cred');
     resetConfig();
     const cfg = getConfig();
-    expect(cfg.proxyUrl).toBe('http://env-user:env-pass@proxy.example.com:8080');
+    expect(cfg.proxyUrl).toBe(ENV_PROXY_WITH_CREDENTIALS);
     expect(cfg.proxyUrl).not.toContain('other');
   });
 

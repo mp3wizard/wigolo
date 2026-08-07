@@ -6,6 +6,7 @@ import { initDatabase, closeDatabase, getDatabase } from '../../../src/cache/db.
 import { _resetMigrationGuard } from '../../../src/cache/migrations/runner.js';
 import { getDomainClearance, recordDomainClearance } from '../../../src/cache/store.js';
 import { routeMatchesClearance, normalizeClearanceRoute } from '../../../src/fetch/clearance-reuse.js';
+import { inlineCredentialUrl } from '../../helpers/credential-url.js';
 
 /**
  * `solvedRoute` is written as `getConfig().proxyUrl ?? 'direct'`, and proxyUrl
@@ -17,7 +18,7 @@ import { routeMatchesClearance, normalizeClearanceRoute } from '../../../src/fet
  *
  * The gate only needs EQUALITY of the egress route, never the original string.
  */
-const CRED_PROXY = 'http://alice:hunter2@proxy.example.com:8080';
+const CRED_PROXY = inlineCredentialUrl('http://proxy.example.com:8080');
 
 describe('a clearance never persists proxy credentials', () => {
   let dir: string;
@@ -56,7 +57,7 @@ describe('a clearance never persists proxy credentials', () => {
   it('keeps the route distinguishable — different proxies must not collide', () => {
     record(CRED_PROXY);
     const a = getDomainClearance('example.com')!.solvedRoute;
-    record('http://bob:pw@other.example.com:8080');
+    record(inlineCredentialUrl('http://other.example.com:8080', 'other-user', 'other-pass'));
     const b = getDomainClearance('example.com')!.solvedRoute;
     expect(a).not.toBe(b);
   });

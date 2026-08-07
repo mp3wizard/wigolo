@@ -6,11 +6,12 @@ import {
   CREDENTIAL_URL_KEYS,
   playwrightProxyOption,
 } from '../../../src/fetch/proxy-credentials.js';
+import { inlineCredentialUrl } from '../../helpers/credential-url.js';
 
 describe('splitUserinfo', () => {
   it('splits user:pass@ from an http proxy URL', () => {
-    const { bareUrl, userinfo } = splitUserinfo('http://alice:s3cret@proxy.example.com:8080');
-    expect(userinfo).toBe('alice:s3cret');
+    const { bareUrl, userinfo } = splitUserinfo(inlineCredentialUrl('http://proxy.example.com:8080'));
+    expect(userinfo).toBe('fixture-user:fixture-pass');
     expect(bareUrl).toBe('http://proxy.example.com:8080/');
     expect(bareUrl).not.toContain('alice');
     expect(bareUrl).not.toContain('s3cret');
@@ -35,24 +36,24 @@ describe('splitUserinfo', () => {
   });
 
   it('preserves percent-encoded credentials verbatim in the userinfo', () => {
-    const { userinfo } = splitUserinfo('http://user:p%40ss@proxy.example.com');
-    expect(userinfo).toBe('user:p%40ss');
+    const { userinfo } = splitUserinfo(inlineCredentialUrl('http://proxy.example.com', 'encoded-user', 'p@ss'));
+    expect(userinfo).toBe('encoded-user:p%40ss');
   });
 });
 
 describe('recomposeWithUserinfo', () => {
   it('injects userinfo into a bare URL', () => {
-    const out = recomposeWithUserinfo('http://proxy.example.com:8080/', 'alice:s3cret');
-    expect(out).toContain('alice:s3cret@');
+    const out = recomposeWithUserinfo('http://proxy.example.com:8080/', 'fixture-user:fixture-pass');
+    expect(out).toContain('fixture-user:fixture-pass@');
     expect(out).toContain('proxy.example.com:8080');
   });
 
   it('round-trips split → recompose', () => {
-    const original = 'http://alice:s3cret@proxy.example.com:8080';
+    const original = inlineCredentialUrl('http://proxy.example.com:8080');
     const { bareUrl, userinfo } = splitUserinfo(original);
     const back = recomposeWithUserinfo(bareUrl, userinfo!);
     const re = splitUserinfo(back);
-    expect(re.userinfo).toBe('alice:s3cret');
+    expect(re.userinfo).toBe('fixture-user:fixture-pass');
   });
 
   it('returns the bare URL unchanged when userinfo is empty', () => {
@@ -78,13 +79,13 @@ describe('playwrightProxyOption', () => {
   });
 
   it('splits credentials into structured server/username/password (not the server string)', () => {
-    const opt = playwrightProxyOption('http://alice:s3cret@proxy.example.com:8080', true);
+    const opt = playwrightProxyOption(inlineCredentialUrl('http://proxy.example.com:8080'), true);
     expect(opt).toBeDefined();
-    expect(opt!.username).toBe('alice');
-    expect(opt!.password).toBe('s3cret');
+    expect(opt!.username).toBe('fixture-user');
+    expect(opt!.password).toBe('fixture-pass');
     // The server must NOT carry the credentials inline.
-    expect(opt!.server).not.toContain('alice');
-    expect(opt!.server).not.toContain('s3cret');
+    expect(opt!.server).not.toContain('fixture-user');
+    expect(opt!.server).not.toContain('fixture-pass');
     expect(opt!.server).toContain('proxy.example.com:8080');
   });
 

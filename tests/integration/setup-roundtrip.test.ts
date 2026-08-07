@@ -100,7 +100,7 @@ describe('fresh-machine setup round-trip', () => {
     ];
 
     const store = createSettingsStore(readPersistedConfig(defaultConfigPath()).settings);
-    store.set('llmApiKey', 'sk-roundtrip-123');
+    store.set('llmApiKey', 'fixture-api-key');
 
     const res = await runSave({
       store,

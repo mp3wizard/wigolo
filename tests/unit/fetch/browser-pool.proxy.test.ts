@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { resetConfig } from '../../../src/config.js';
+import { inlineCredentialUrl } from '../../helpers/credential-url.js';
 
 const launchCalls: Array<Record<string, unknown>> = [];
 
@@ -74,22 +75,22 @@ describe('browser-pool proxy launch option', () => {
 
   it('threads a structured proxy launch option (creds NOT inline in server) when configured', async () => {
     process.env.USE_PROXY = 'true';
-    process.env.PROXY_URL = 'http://alice:s3cret@proxy.example.com:8080';
+    process.env.PROXY_URL = inlineCredentialUrl('http://proxy.example.com:8080');
     resetConfig();
     const pool = new MultiBrowserPool();
     await pool.fetchWithBrowser('https://example.com', {});
     const withProxy = launchCalls.find((c) => c.proxy !== undefined);
     expect(withProxy).toBeDefined();
     const proxy = withProxy!.proxy as { server: string; username?: string; password?: string };
-    expect(proxy.username).toBe('alice');
-    expect(proxy.password).toBe('s3cret');
-    expect(proxy.server).not.toContain('s3cret');
+    expect(proxy.username).toBe('fixture-user');
+    expect(proxy.password).toBe('fixture-pass');
+    expect(proxy.server).not.toContain('fixture-pass');
     expect(proxy.server).toContain('proxy.example.com:8080');
   });
 
   it('forceNoProxy launches the dedicated stealth browser WITHOUT a proxy even when one is configured', async () => {
     process.env.USE_PROXY = 'true';
-    process.env.PROXY_URL = 'http://alice:s3cret@proxy.example.com:8080';
+    process.env.PROXY_URL = inlineCredentialUrl('http://proxy.example.com:8080');
     // Force bundled to skip the channel:'chrome' probe (one extra launch call).
     process.env.WIGOLO_BROWSER_CHANNEL = 'chromium';
     resetConfig();
@@ -101,7 +102,7 @@ describe('browser-pool proxy launch option', () => {
 
   it('stealth WITHOUT forceNoProxy still threads the proxy', async () => {
     process.env.USE_PROXY = 'true';
-    process.env.PROXY_URL = 'http://alice:s3cret@proxy.example.com:8080';
+    process.env.PROXY_URL = inlineCredentialUrl('http://proxy.example.com:8080');
     process.env.WIGOLO_BROWSER_CHANNEL = 'chromium';
     resetConfig();
     const pool = new MultiBrowserPool();
