@@ -38,6 +38,8 @@ wigolo doctor [--fix] [--json]
 
 Diagnoses the installation: data dir writability, browser engine, fetch tiers, on-device models, LLM provider status, search backend, per-engine health (with the exact env var that enables each keyed engine), cache stats, and telemetry state. `--fix` repairs known failures.
 
+`--json` prints one report object on stdout. The `status` field reports one of three states. `ok` means every check passed. `ok_with_warnings` means a check reports `failed` while the run stays usable. Examples: a fresh install reports the browser or the embeddings model as absent, or the search engine is enabled with a `ready` bootstrap state and its lock file is stale. `degraded` means doctor finds a fault. The `exitCode` field matches the process exit code: 0 for `ok` and `ok_with_warnings`, 1 for `degraded`.
+
 ### verify
 
 ```text
@@ -123,6 +125,16 @@ wigolo warmup [--all|--browser|--reranker|--embeddings]
 
 Re-runs component downloads — for CI images or repairing a broken component. `init` already does this; you rarely need it directly.
 
+With no component flag it installs the browser engine. Naming components installs only those: `warmup --embeddings` fetches the embedding model without the browser engine; add `--browser` to get both. `--all` installs everything. `wigolo warmup --help` lists every option, and an unknown option is rejected.
+
+Warmup exits 1 when any component you asked for failed, and 0 when every one of them is ready. An unknown option exits 2. A component that is skipped on purpose does not count as a failure: one you did not ask for, a reranker that is turned off, or a search engine sidecar that falls back to the built-in search backend. A sidecar you asked for that cannot find Python 3 counts as failed. `--json` still prints the full result on a failure, so you can read which component failed and why:
+
+```bash
+wigolo warmup --browser --json
+# {"browserEngine":"failed","searchSidecar":"skipped","browserEngineError":"..."}
+echo "exit: $?"   # exit: 1
+```
+
 ### serve
 
 ```text
@@ -161,6 +173,12 @@ JSON-valued flags (`--schema`, `--headers`, `--actions`, `--agent-context`) acce
 
 ```bash
 wigolo extract https://example.com/pricing --mode=schema --schema=@pricing-schema.json --json
+```
+
+A one-shot tool exits 1 when it fails and 0 otherwise. A search fails when its `status` is `failed`; `--json` still prints the full body, so you can read `reason`:
+
+```bash
+wigolo search "zig comptime" --json 2>/dev/null | jq '{status, reason}'
 ```
 
 Note on `watch`: a one-shot process can register and list jobs, but checks only run while a daemon (`wigolo serve`) or MCP session is alive.

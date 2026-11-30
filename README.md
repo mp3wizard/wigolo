@@ -150,17 +150,17 @@ One cold query ran live inside a single **Claude Fable 5** session, fanned out t
 
 | | wigolo | Firecrawl | Exa | Tavily |
 |---|:---:|:---:|:---:|:---:|
-| Multi-engine web search | ✅ | ✅ | ✅ | ✅ |
+| Web search | ✅ | ✅ | ✅ | ✅ |
 | Fetch & structured extraction | ✅ | ✅ | ✅ | ✅ |
 | Whole-site crawl & map | ✅ | ✅ | — | ✅ |
 | Verbatim excerpts pinned to byte-offset source spans | ✅ | — | — | — |
 | Explainable per-result score decomposition | ✅ | — | — | — |
 | Persistent local memory — re-query instantly, offline | ✅ | — | — | — |
-| Query data stays on your machine | ✅ | — | — | — |
-| API key / account | none | required | required | required |
-| Cost per query | $0 | metered | metered | metered |
+| Query data stays on your machine | ✅ | local binary: by default search and pages it cannot fetch go to the cloud; can be turned off | — | — |
+| API key / account | none | optional (rate-capped keyless tier for search and scrape) | required | optional for search and extract (fair-use limit) |
+| Cost per query | $0 | free tier, then credits | metered | free tier, then credits |
 
-<sub>Feature standing as of July 2026 — check each vendor's docs for current state.</sub>
+<sub>Checked against each vendor's public docs and pricing pages on 29 November 2026. “—” means the feature is not listed there. Check each vendor's docs for current state.</sub>
 
 That last row compounds, because agents ask in bursts:
 
@@ -244,7 +244,7 @@ docker run -p 3333:3333 -v wigolo-data:/data \
   ghcr.io/knockoutez/wigolo serve --host 0.0.0.0
 ```
 
-The slim image lazy-loads models into the volume; `:full` preinstalls the browser engine. Also on Docker Hub as `towhid69420/wigolo`. → [installation & all channels](docs/installation.md)
+The slim image lazy-loads models into the volume; `ghcr.io/knockoutez/wigolo:latest-full` preinstalls the browser engine. Versioned releases use the same `-full` suffix (for example, `0.3.4-full`). Also on Docker Hub as `towhid69420/wigolo`. → [installation & all channels](docs/installation.md)
 
 ### Agent skills
 
@@ -331,7 +331,7 @@ export WIGOLO_EAGER_WARMUP=1                        # pay the ~1s model load up 
 
 ## Beta & feedback
 
-wigolo is in **public beta**. Everything documented here works and is held to a 7,600-test suite; it's stable, and beta is about the polish bar. It stays beta until enough people have used it, kicked it, and starred it that calling it v1 means something. Your feedback shapes what comes next, and every report is read, usually the same day:
+wigolo is in **public beta**. Everything documented here works and is covered by an automated test suite; it's stable, and beta is about the polish bar. It stays beta until enough people have used it, kicked it, and starred it that calling it v1 means something. Your feedback shapes what comes next, and every report is read, usually the same day:
 
 - 🐛 **[Report a bug](https://github.com/KnockOutEZ/wigolo/issues/new?template=bug_report.yml)** — broke, misbehaved, surprised you
 - 💡 **[Request a feature](https://github.com/KnockOutEZ/wigolo/issues/new?template=feature_request.yml)** — something it should do
@@ -345,8 +345,9 @@ If wigolo earns a place in your setup, three things keep it going: a ⭐ **star*
 
 - **Slow or failed downloads** — re-run `wigolo warmup --all` (or `--browser` / `--embeddings` / `--reranker`); they resume and retry.
 - **Browser won't launch on Linux** — `wigolo warmup --browser` installs the OS libraries (or prints the exact command).
-- **Native build error / unusual Node** — use an LTS: **Node 20, 22, or 24**.
+- **Native build error / unusual Node** — use an LTS — **Node 22 or 24** — or Node 26 (supported; Current until it becomes LTS).
 - **Behind a proxy** — `USE_PROXY=true` + `PROXY_URL`; add `NODE_EXTRA_CA_CERTS` for TLS-inspecting proxies.
+- **Your agent asks permission on every call** — allow the tools in your client, then restart it; rules are read at session start. [Details](docs/troubleshooting.md#your-agent-keeps-asking-permission).
 
 The full guide covers per-symptom fixes, a "what still works when X fails" map, platform notes (incl. linux-arm64), and offline installs: **[docs/troubleshooting.md](docs/troubleshooting.md)**.
 
@@ -400,7 +401,7 @@ That's the on-device brain: a full browser engine plus the ranking and embedding
 - **PyPI** — [`wigolo`](https://pypi.org/project/wigolo/) *(Python SDK)*
 - **Docker** — [`ghcr.io/knockoutez/wigolo`](https://github.com/KnockOutEZ/wigolo/pkgs/container/wigolo) · [`towhid69420/wigolo`](https://hub.docker.com/r/towhid69420/wigolo)
 - **Official MCP Registry** — `io.github.KnockOutEZ/wigolo`
-- **Directories** — [Glama](https://glama.ai/mcp/servers/KnockOutEZ/wigolo) · [Smithery](https://smithery.ai/server/ktowhid20/wigolo) · [mcp.so](https://mcp.so/server/wigolo/KnockOutEZ) · [LobeHub](https://lobehub.com/mcp/knockoutez-wigolo)
+- **Directories** — [Glama](https://glama.ai/mcp/servers/KnockOutEZ/wigolo) · [mcp.so](https://mcp.so/server/wigolo/KnockOutEZ) · [LobeHub](https://lobehub.com/mcp/knockoutez-wigolo)
 
 Homebrew, `curl | sh`, and the single-file binary are covered in the [installation guide](docs/installation.md). Use one channel per machine; they all share `~/.wigolo`.
 

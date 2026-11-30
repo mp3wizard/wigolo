@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { parseCommand } from './cli/index.js';
-import { runWarmup } from './cli/warmup.js';
+import { runWarmup, warmupExitCode, isWarmupHelp, warmupArgsError, WARMUP_USAGE } from './cli/warmup.js';
 import { runDaemon } from './cli/daemon.js';
 import { runHealthCheck } from './cli/health.js';
 import { runDoctorIsolated } from './cli/doctor.js';
@@ -21,6 +21,7 @@ import { runVerifyE2E } from './cli/verify.js';
 import { printHelp, printVersion, printUnknownCommand } from './cli/help.js';
 import { runTool } from './cli/tool-run.js';
 import { getConfig } from './config.js';
+import { installProxyDispatcher } from './fetch/proxy-dispatcher.js';
 import { shutdownCli } from './cli/shutdown.js';
 
 async function exitCli(code: number): Promise<void> {
@@ -49,6 +50,9 @@ process.on('SIGABRT', () => process.exit(process.exitCode ?? 0));
  * unhandled top-level rejection would have.
  */
 export async function main(): Promise<void> {
+  // Route the global `fetch` (search engines, HTTP client) through the configured
+  // proxy before any command runs; the browser tier reads its own proxy options.
+  installProxyDispatcher();
   const rawArgs = process.argv.slice(2);
   if (rawArgs.includes('--wait-for-index')) {
     process.env.WIGOLO_WAIT_FOR_INDEX = '1';
@@ -56,10 +60,22 @@ export async function main(): Promise<void> {
   const { command, args } = parseCommand(rawArgs.filter((a) => a !== '--wait-for-index'));
 
   switch (command) {
-    case 'warmup':
-      await runWarmup(args);
-      await exitCli(0);
+    case 'warmup': {
+      if (isWarmupHelp(args)) {
+        process.stdout.write(WARMUP_USAGE);
+        await exitCli(0);
+        break;
+      }
+      const argsError = warmupArgsError(args);
+      if (argsError) {
+        process.stderr.write(`wigolo: ${argsError}\n`);
+        await exitCli(2);
+        break;
+      }
+      const warmupResult = await runWarmup(args);
+      await exitCli(warmupExitCode(warmupResult));
       break;
+    }
 
     case 'serve':
       runDaemon(args);

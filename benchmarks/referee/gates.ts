@@ -1,0 +1,38 @@
+export type Direction = 'higher-better' | 'lower-better';
+
+export interface MetricRule {
+  direction: Direction;
+  /** A worse gated metric makes `referee:compare` exit 1. */
+  gate: boolean;
+}
+
+/** Keyed by dotted path into the report. Adding a metric later is one line. */
+export const METRICS: Record<string, MetricRule> = {
+  'summary.passed': { direction: 'higher-better', gate: true },
+  'summary.failed': { direction: 'lower-better', gate: true },
+  'summary.total': { direction: 'higher-better', gate: false },
+  'summary.durationMs': { direction: 'lower-better', gate: false },
+  'summary.fetch.wrongAsSuccess': { direction: 'lower-better', gate: true },
+  'summary.fetch.correct': { direction: 'higher-better', gate: true },
+  'summary.fetch.partial': { direction: 'higher-better', gate: false },
+  'summary.fetch.honestFailure': { direction: 'lower-better', gate: false },
+  'summary.fetch.challengeHonest': { direction: 'lower-better', gate: false },
+  'summary.fetch.medianMs': { direction: 'lower-better', gate: false },
+  'summary.fetch.p95Ms': { direction: 'lower-better', gate: false },
+  'summary.offtopic.offTopic': { direction: 'lower-better', gate: true },
+  'summary.offtopic.onTopic': { direction: 'higher-better', gate: false },
+  'summary.offtopic.unjudged': { direction: 'lower-better', gate: false },
+  'summary.offtopic.noResults': { direction: 'lower-better', gate: false },
+  'summary.offtopic.failed': { direction: 'lower-better', gate: false },
+  // Runtime (referee:runtime). Compare flags any worse delta, and search memory and first-fetch time moved ~25% between
+  // runs of one build (version memory ~4%), so only the exact count is gated until compare supports thresholds.
+  'summary.runtime.leftoverProcesses': { direction: 'lower-better', gate: true },
+  'summary.runtime.versionPeakRssBytes': { direction: 'lower-better', gate: false },
+  'summary.runtime.fetchPeakRssBytes': { direction: 'lower-better', gate: false },
+  'summary.runtime.fetchChildRssBytes': { direction: 'lower-better', gate: false },
+  'summary.runtime.searchPeakRssBytes': { direction: 'lower-better', gate: false },
+  'summary.runtime.searchChildRssBytes': { direction: 'lower-better', gate: false },
+  'summary.runtime.firstFetchMs': { direction: 'lower-better', gate: false },
+  'summary.runtime.warmFetchMs': { direction: 'lower-better', gate: false },
+  'summary.runtime.exitLagMs': { direction: 'lower-better', gate: false },
+};

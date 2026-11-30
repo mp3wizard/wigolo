@@ -6,6 +6,7 @@ import type {
   SearchEngineOptions,
 } from '../../types.js';
 import { createLogger } from '../../logger.js';
+import { normaliseEngineList } from '../../util/engine-list.js';
 import {
   classifyIntentDetailed,
   extractErrorTokens,
@@ -24,6 +25,7 @@ import { lexicalAlignment } from './lexical-alignment.js';
 import { detectRareTerms, rareTermFactor, isRareTermMiss } from './rare-terms.js';
 import { resolveTimeRange, isDatedOutOfWindow, type TimeRange } from './time-range.js';
 import { getConfig } from '../../config.js';
+import { guardOffQuery, OFF_QUERY_REASON } from './off-query.js';
 
 // Hosts matching this regex are demoted when the query is ≤2 tokens — short
 // brand-name queries like "next" tend to surface retail collisions
@@ -101,9 +103,8 @@ const STARVATION_FLOOR = 3;
 // primary engines returned results (rounded up), the pool has degraded under
 // burst — breakers tripped mid-burst, or engines returned empty on this query
 // class. Below this floor the orchestrator runs ONE recovery wave that
-// dispatches the held-back probe-only roster plus any breaker-open primary
-// engine, force-probing them so the pool can recover WITHIN the burst instead
-// of waiting out the full cooldown. Half is the natural collapse signal: a
+// retries any breaker-open primary engine so the pool can recover WITHIN the
+// burst instead of waiting out the full cooldown. Half is the natural collapse signal: a
 // 5-engine pool down to 2 healthy is limping, down to 1 is collapsed.
 function poolHealthFloor(dispatchedCount: number): number {
   return Math.ceil(dispatchedCount / 2);
@@ -211,6 +212,10 @@ export interface OrchestratorInput {
    * result whose title+snippet does not contain the unquoted query as a
    * case-insensitive substring is dropped post-rerank. */
   exactMatch?: boolean;
+  /** Caller-supplied engine allowlist. When non-empty, only engines whose
+   * name matches an entry (case-insensitive) are dispatched. Wired from
+   * SearchInput.search_engines via the MCP schema and CLI --search-engines. */
+  engineFilter?: string[];
 }
 
 export interface OrchestratorOutput {
@@ -303,6 +308,58 @@ interface RunV1SearchOptions {
   _isFallback?: boolean;
 }
 
+function withoutOptIn(entries: EngineEntry[]): EngineEntry[] {
+  return entries.filter((e) => e.optIn !== true);
+}
+
+function applyEngineAllowlist(entries: EngineEntry[], allowlist: string[]): EngineEntry[] {
+  const lowered = allowlist.map((n) => n.toLowerCase());
+  const filtered = entries.filter((e) => lowered.includes(e.engine.name.toLowerCase()));
+  return filtered;
+}
+
+// Every vertical in the registry, used to decide whether an engineFilter names
+// a CONFIGURED engine somewhere in the system even when it is unavailable in
+// the vertical being dispatched. A filter that is recognised anywhere must
+// never fall back to the full roster of the current vertical — that would
+// dispatch engines the caller did not select. Only a filter that matches no
+// configured engine at all (caller typo) keeps the full-roster fallback.
+const ALL_VERTICALS = Object.keys({
+  general: true,
+  news: true,
+  code: true,
+  docs: true,
+  papers: true,
+  images: true,
+} satisfies Record<Vertical, true>) as Vertical[];
+
+function isEngineFilterRecognisedAnywhere(allowlist: string[]): boolean {
+  return ALL_VERTICALS.some(
+    (v) => applyEngineAllowlist(getEntriesForVertical(v), allowlist).length > 0,
+  );
+}
+
+function withOffQueryReason(
+  results: RawSearchResult[],
+  outcomes: EngineOutcome[],
+  pool: EnginePoolHealth | undefined,
+): EnginePoolHealth | undefined {
+  if (
+    results.length > 0 ||
+    !outcomes.some((o) => o.offQuery) ||
+    outcomes.some((o) => o.ok && o.results.length > 0)
+  ) {
+    return pool;
+  }
+  const reasons = pool?.reasons ?? [];
+  return {
+    healthy: pool?.healthy ?? 0,
+    total: pool?.total ?? outcomes.length,
+    degraded: true,
+    reasons: reasons.includes(OFF_QUERY_REASON) ? reasons : [...reasons, OFF_QUERY_REASON],
+  };
+}
+
 export async function runV1Search(
   input: OrchestratorInput,
   opts: RunV1SearchOptions = {},
@@ -362,11 +419,39 @@ export async function runV1Search(
   // within-window AND undated ones — so recall isn't sacrificed for results
   // that merely lack a parseable published_date.
   //
-  // Probe-only engines are held back from the primary wave: they are a
-  // per-call latency/failure tax on the happy path but still an independent
-  // signal the degraded-recovery wave can pull in when the pool collapses.
-  const entries = allEntries.filter((e) => e.probeOnly !== true);
-  const probeEntries = allEntries.filter((e) => e.probeOnly === true);
+  // Opt-in engines join only when named in the allowlist below. Every later
+  // wave reuses `entries` or filters the same way, so none can pull them in.
+  let entries = withoutOptIn(allEntries);
+
+  // Apply caller-supplied engine allowlist (SearchInput.search_engines).
+  // Normalise ONCE up front (trim, lowercase, dedupe, sort) and use that
+  // normalised list at every gate below — primary and starvation backfill.
+  // Normalising at the gates (rather than raw-matching) keeps the orchestrator consistent with the cache-key fingerprint in
+  // cache/store.ts, which trims the same value: a whitespace-padded valid name
+  // like [' duckduckgo '] must dispatch ONLY that engine, not miss the
+  // allowlist and dispatch the full roster (which would then be cached under
+  // the trimmed single-engine key). An all-blank list normalises to null,
+  // i.e. treated as "no filter". Case-insensitive match against engine name.
+  // Named engines match the whole roster, opt-in ones included. If no entry
+  // matches, check GLOBAL recognition: a filter naming an engine configured
+  // only in ANOTHER vertical (e.g. a code-vertical engine requested on a
+  // general search) dispatches nothing rather than the full roster — the
+  // caller selected engines this vertical cannot provide, not "every engine".
+  // Fall back to the default roster ONLY when the filter matches no configured
+  // engine anywhere (caller typo or unknown engine name).
+  const engineAllowlist = normaliseEngineList(input.engineFilter);
+  if (engineAllowlist && engineAllowlist.length > 0) {
+    const allowlisted = applyEngineAllowlist(allEntries, engineAllowlist);
+    if (allowlisted.length > 0) {
+      entries = allowlisted;
+    } else if (isEngineFilterRecognisedAnywhere(engineAllowlist)) {
+      log.warn(
+        'engineFilter matches configured engines in other verticals but none here — dispatching nothing to keep the selection restricted',
+        { vertical, engineAllowlist },
+      );
+      entries = [];
+    }
+  }
 
   const options: SearchEngineOptions = {
     maxResults: input.maxResults ?? DEFAULT_MAX_RESULTS,
@@ -401,7 +486,9 @@ export async function runV1Search(
   // so engines that honour it narrow at the source; applyDomainFilters below is
   // still the hard post-filter safety net.
   const primaryDispatchQuery = engineQuery + siteScopeSuffix(input.includeDomains);
-  const outcomes = await runEnginesParallel(entries, primaryDispatchQuery, options, runOptions);
+  const runGuarded = async (...a: Parameters<typeof runEnginesParallel>) =>
+    guardOffQuery(query, await runEnginesParallel(...a));
+  const outcomes = await runGuarded(entries, primaryDispatchQuery, options, runOptions);
 
   const wantsRecency =
     vertical === 'news' || hasDateBound || hasTemporalIntent(query);
@@ -579,7 +666,7 @@ export async function runV1Search(
       input.excludeDomains,
     );
     if (preBackfill.length < requestedMax) {
-      const backfillOutcomes = await runEnginesParallel(entries, engineQuery, options, runOptions);
+      const backfillOutcomes = await runGuarded(entries, engineQuery, options, runOptions);
       allOutcomes.push(...backfillOutcomes);
       wavedEntries.push(...entries);
     }
@@ -609,9 +696,8 @@ export async function runV1Search(
 
   // Degraded-dispatch recovery wave (burst-load resilience). When the primary
   // wave leaves fewer than half the DISPATCHED primary engines healthy — the
-  // burst-collapse signal — run ONE recovery wave that force-probes the engines
-  // the primary wave did NOT use: the held-back probe-only roster plus any
-  // primary engine whose breaker tripped mid-burst (recorded as skipped). This
+  // burst-collapse signal — run ONE recovery wave that retries any primary
+  // engine whose breaker tripped mid-burst (recorded as skipped). This
   // lets the pool recover within the burst rather than being hostage to a full
   // breaker cooldown. Gated PER-DISPATCH on the observed healthy count of THIS
   // wave (never a query-wide boolean, never an engine name); a healthy pool
@@ -620,13 +706,10 @@ export async function runV1Search(
   // recovery wave itself does not recurse). Skipped for empty verticals, which
   // the query-wide degraded fallback handles.
   const primaryHealthy = outcomes.filter((o) => o.ok && o.results.length > 0).length;
-  const skippedPrimary = outcomes
-    .filter((o) => o.skipped)
-    .map((o) => o.engine);
-  const recoveryEntries = [
-    ...probeEntries,
-    ...entries.filter((e) => skippedPrimary.includes(e.engine.name)),
-  ];
+  const skippedPrimary = new Set(
+    outcomes.filter((o) => o.skipped).map((o) => o.engine),
+  );
+  const recoveryEntries = entries.filter((e) => skippedPrimary.has(e.engine.name));
   if (
     outcomes.length > 0 &&
     primaryHealthy < poolHealthFloor(outcomes.length) &&
@@ -638,7 +721,7 @@ export async function runV1Search(
       dispatched: outcomes.length,
       recoveryEngines: recoveryEntries.map((e) => e.engine.name),
     });
-    const recoveryOutcomes = await runEnginesParallel(
+    const recoveryOutcomes = await runGuarded(
       recoveryEntries,
       primaryDispatchQuery,
       options,
@@ -684,14 +767,17 @@ export async function runV1Search(
     vertical !== 'images' &&
     !opts._isFallback
   ) {
-    const generalEntries = getGeneralEngines();
+    const generalEntries =
+      engineAllowlist && engineAllowlist.length > 0
+        ? applyEngineAllowlist(getGeneralEngines(), engineAllowlist)
+        : withoutOptIn(getGeneralEngines());
     if (generalEntries.length > 0) {
       log.info('vertical starved below floor, backfilling from general', {
         from: vertical,
         count: merged.length,
         floor: starvationFloor,
       });
-      const generalOutcomes = await runEnginesParallel(
+      const generalOutcomes = await runGuarded(
         generalEntries,
         engineQuery,
         options,
@@ -829,9 +915,43 @@ export async function runV1Search(
   // image vertical surfaces empty + engine_warnings rather than silently
   // morphing into a general search.
   if (degraded && vertical !== 'general' && vertical !== 'images' && !opts._isFallback) {
-    log.info('vertical degraded, falling back to general', { from: vertical });
-    return runV1Search({ ...input, category: 'general' }, { _isFallback: true });
+    // Keep a RECOGNIZED engineFilter restricted across the fallback. If the
+    // filter matched configured engines in this vertical but none of them
+    // exist in the general roster, recursing would re-enter the allowlist
+    // gate with zero matches and silently restore the FULL general roster,
+    // running engines the caller never selected. Skip the fallback in that
+    // case and surface the degraded result. An unrecognized filter (typo)
+    // still falls back to the full general roster as before, and a filter
+    // that matches general engines falls back normally (the gate in the
+    // recursive call restricts dispatch to the matched engines).
+    let skipFallback = false;
+    if (engineAllowlist && engineAllowlist.length > 0) {
+      const matchedHere = applyEngineAllowlist(allEntries, engineAllowlist).length > 0;
+      const matchedGeneral =
+        applyEngineAllowlist(getEntriesForVertical('general'), engineAllowlist).length > 0;
+      skipFallback = matchedHere && !matchedGeneral;
+    }
+    if (!skipFallback) {
+      log.info('vertical degraded, falling back to general', { from: vertical });
+      const fb = await runV1Search({ ...input, category: 'general' }, { _isFallback: true });
+      // Keep every engine this vertical dispatched (failures, skips, off-query
+      // drops and empty answers) so the response reports what really ran; the
+      // reason follows the combined result.
+      const kept = allOutcomes;
+      const outcomes = [...kept, ...fb.outcomes];
+      const counted = fb.pool_degraded
+        ? { ...fb.pool_degraded, total: fb.pool_degraded.total + kept.length }
+        : undefined;
+      const pool = withOffQueryReason(fb.results, outcomes, counted);
+      return { ...fb, outcomes, ...(pool ? { pool_degraded: pool } : {}) };
+    }
+    log.info(
+      'vertical degraded; engineFilter matches no general engine — skipping fallback to keep the filter restricted',
+      { from: vertical },
+    );
   }
+
+  poolDegraded = withOffQueryReason(results, allOutcomes, poolDegraded);
 
   return {
     vertical,

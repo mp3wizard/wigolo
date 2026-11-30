@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { resetConfig } from '../../../src/config.js';
 
 const ensureProviderReady = vi.fn().mockResolvedValue(true);
 const rerankWarmup = vi.fn().mockResolvedValue(undefined);
@@ -31,8 +32,11 @@ import {
 
 describe('maybeEagerWarmup', () => {
   const originalEnv = process.env.WIGOLO_EAGER_WARMUP;
+  const originalReranker = process.env.WIGOLO_RERANKER;
 
   beforeEach(() => {
+    process.env.WIGOLO_RERANKER = 'onnx';
+    resetConfig();
     ensureProviderReady.mockClear().mockResolvedValue(true);
     rerankWarmup.mockClear().mockResolvedValue(undefined);
     getRerankProvider.mockClear();
@@ -47,6 +51,9 @@ describe('maybeEagerWarmup', () => {
     } else {
       process.env.WIGOLO_EAGER_WARMUP = originalEnv;
     }
+    if (originalReranker === undefined) delete process.env.WIGOLO_RERANKER;
+    else process.env.WIGOLO_RERANKER = originalReranker;
+    resetConfig();
   });
 
   it('is a no-op when WIGOLO_EAGER_WARMUP is unset', async () => {
@@ -166,7 +173,7 @@ describe('warmEngines', () => {
     expect(isEngineWarmEnabled()).toBe(true);
   });
 
-  it('warms every primary engine origin, non-blocking', async () => {
+  it('warms every default engine origin, non-blocking', async () => {
     delete process.env.WIGOLO_WARM_ENGINES;
     const before = Date.now();
     warmEngines();
@@ -183,7 +190,8 @@ describe('warmEngines', () => {
         'https://en.wikipedia.org',
       ]),
     );
-    expect(fetchSpy.mock.calls.length).toBeGreaterThanOrEqual(5);
+    // Opt-in engines run only when named, so a server start never contacts them.
+    expect(origins.some((o) => /mojeek|marginalia/.test(o))).toBe(false);
   });
 
   it('is a no-op when WIGOLO_WARM_ENGINES=0', async () => {
