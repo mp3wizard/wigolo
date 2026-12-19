@@ -12,6 +12,10 @@ on:
 
 jobs:
   benchmark:
+    # Skip the weekly schedule on forks. The runner script has no entry point
+    # yet, so it writes no results and the regression check fails every week.
+    # Upstream and manual runs are unchanged.
+    if: github.event_name != 'schedule' || github.repository == 'KnockOutEZ/wigolo'
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
